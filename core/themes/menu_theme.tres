@@ -1,0 +1,20 @@
+[gd_resource type="Theme" load_steps=3 format=3]
+
+[ext_resource type="FontVariation" path="res://core/fonts/ButtonFont.tres" id="1_bold"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_empty"]
+
+[resource]
+Button/colors/font_color = Color(0.82, 0.78, 0.7, 1)
+Button/colors/font_hover_color = Color(0.95, 0.85, 0.65, 1)
+Button/colors/font_pressed_color = Color(0.7, 0.65, 0.55, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.42, 0.38, 1)
+Button/colors/font_focus_color = Color(0.82, 0.78, 0.7, 1)
+Button/colors/font_hover_pressed_color = Color(0.7, 0.65, 0.55, 1)
+Button/font_sizes/font_size = 20
+Button/fonts/font = ExtResource("1_bold")
+Button/styles/normal = SubResource("StyleBoxEmpty_empty")
+Button/styles/hover = SubResource("StyleBoxEmpty_empty")
+Button/styles/pressed = SubResource("StyleBoxEmpty_empty")
+Button/styles/disabled = SubResource("StyleBoxEmpty_empty")
+Button/styles/focus = SubResource("StyleBoxEmpty_empty")

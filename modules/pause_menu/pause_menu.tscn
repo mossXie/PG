@@ -1,0 +1,61 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://core/themes/menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://modules/pause_menu/pause_menu.gd" id="2_script"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+visible = false
+layer = 10
+process_mode = 3
+script = ExtResource("2_script")
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBox" type="VBoxContainer" parent="CenterContainer"]
+theme = ExtResource("1_theme")
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuBox"]
+text = "已暂停"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/MenuBox"]
+text = "继续游戏"
+
+[node name="SaveButton" type="Button" parent="CenterContainer/MenuBox"]
+text = "保存游戏"
+
+[node name="LoadButton" type="Button" parent="CenterContainer/MenuBox"]
+text = "读取游戏"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/MenuBox"]
+text = "设置"
+
+[node name="ReturnMenuButton" type="Button" parent="CenterContainer/MenuBox"]
+text = "返回主菜单"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuBox"]
+text = "离开游戏"
+
+[node name="ReturnMenuDialog" type="ConfirmationDialog" parent="."]
+title = "返回主菜单"
+ok_button_text = "确定"
+dialog_text = "确定要返回主菜单吗？未保存的进度将丢失。"
+
+[node name="QuitDialog" type="ConfirmationDialog" parent="."]
+title = "离开游戏"
+ok_button_text = "确定"
+dialog_text = "确定要离开游戏吗？"

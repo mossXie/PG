@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://core/themes/menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://modules/save_select/save_select.gd" id="2_script"]
+
+[node name="SaveSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0980392, 0.08627451, 0.0745098, 1)
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="TitleLabel" type="Label" parent="MainLayout"]
+layout_mode = 2
+text = "选择存档"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SlotList" type="VBoxContainer" parent="MainLayout/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BottomButtons" type="HBoxContainer" parent="MainLayout"]
+layout_mode = 2
+alignment = 0
+
+[node name="BackButton" type="Button" parent="MainLayout/BottomButtons"]
+layout_mode = 2
+text = "返回"
+
+[node name="OverwriteDialog" type="ConfirmationDialog" parent="."]
+title = "覆盖存档"
+ok_button_text = "确定"
+dialog_text = "该槽位已有存档，确定要覆盖吗？"
+
+[node name="DeleteDialog" type="ConfirmationDialog" parent="."]
+title = "删除存档"
+ok_button_text = "确定"
+dialog_text = "确定要删除这个存档吗？"

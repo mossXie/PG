@@ -1,0 +1,80 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8sx3mrqh6bx8"]
+
+[ext_resource type="Theme" path="res://core/themes/menu_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://core/ui/hover_text_effect.gd" id="3_hover"]
+[ext_resource type="Script" path="res://modules/main_menu/main_menu.gd" id="4_menu"]
+
+[node name="Control" type="Control" unique_id=1309525889]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=622617566]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09803922, 0.08627451, 0.07450981, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=571673074]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = 170.0
+offset_right = 64.0
+offset_bottom = 259.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 64
+text = "黑潮"
+horizontal_alignment = 1
+
+[node name="MenuButtons" type="VBoxContainer" parent="." unique_id=737714420]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = 76.0
+offset_right = 36.0
+offset_bottom = 303.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_constants/separation = 18
+
+[node name="button_load_game" type="Button" parent="MenuButtons" unique_id=1026428525]
+layout_mode = 2
+text = "载入游戏"
+script = ExtResource("3_hover")
+
+[node name="button_new_game" type="Button" parent="MenuButtons" unique_id=735474380]
+layout_mode = 2
+text = "新游戏"
+script = ExtResource("3_hover")
+
+[node name="button_tutorial" type="Button" parent="MenuButtons" unique_id=1300760440]
+layout_mode = 2
+text = "教程"
+script = ExtResource("3_hover")
+
+[node name="button_settings" type="Button" parent="MenuButtons" unique_id=443271007]
+layout_mode = 2
+text = "设置"
+script = ExtResource("3_hover")
+
+[node name="button_quit" type="Button" parent="MenuButtons" unique_id=289869801]
+layout_mode = 2
+text = "离开游戏"
+script = ExtResource("3_hover")

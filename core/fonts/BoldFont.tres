@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3 uid="uid://nvvojyxkxn8y"]
+
+[ext_resource type="FontFile" uid="uid://ct2sfw3k74k5y" path="res://core/fonts/NotoSansSC.ttf" id="1_flr0n"]
+
+[resource]
+base_font = ExtResource("1_flr0n")
+variation_coordinates = {
+"wght": 700.0
+}
