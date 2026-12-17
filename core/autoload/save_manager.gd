@@ -7,6 +7,11 @@ const SLOT_COUNT := 10
 const SAVE_DIR := "user://saves/"
 const SAVE_PREFIX := "save_slot_"
 const SAVE_EXT := ".cfg"
+## 独立自动存档文件（不占用 10 个手动槽）
+const AUTOSAVE_PATH := "user://autosave.cfg"
+
+## 自动存档现实计时
+var autosave_timer := 0.0
 
 ## 存档界面模式：LOAD 载入 / NEW 新游戏 / SAVE 游戏内保存
 enum Mode { LOAD, NEW, SAVE }
@@ -19,6 +24,14 @@ var reopen_pause_menu := false
 
 func _ready() -> void:
 	_ensure_save_dir()
+	EventBus.sleep_state_changed.connect(_on_sleep_state_changed)
+
+func _process(delta: float) -> void:
+	# 周期性自动存档（暂停时本单例 _process 不执行，暂停不计入）
+	autosave_timer += delta
+	if autosave_timer >= GameConstants.AUTOSAVE_INTERVAL:
+		autosave_timer = 0.0
+		write_autosave()
 
 func _ensure_save_dir() -> void:
 	if not DirAccess.dir_exists_absolute(SAVE_DIR):
@@ -100,3 +113,21 @@ func save_game_to_slot(slot: int) -> bool:
 	if err == OK:
 		slots_changed.emit()
 	return err == OK
+
+# ---- 自动存档 ----
+
+## 写入独立自动存档：元数据 + 当前时间/疲劳数据
+func write_autosave() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("meta", "saved_at", Time.get_datetime_string_from_system(false, true))
+	cfg.set_value("meta", "is_autosave", true)
+	var time_data := TimeManager.to_dict()
+	for key in time_data.keys():
+		cfg.set_value("data_time", key, time_data[key])
+	cfg.save(AUTOSAVE_PATH)
+
+## 睡眠唤醒时自动存档（入睡不存，醒来状态稳定再存）
+func _on_sleep_state_changed(is_sleeping: bool) -> void:
+	if not is_sleeping:
+		autosave_timer = 0.0
+		write_autosave()

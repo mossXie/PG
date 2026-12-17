@@ -1,8 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://c8sx3mrqh6bx8"]
+[gd_scene format=3 uid="uid://c8sx3mrqh6bx8"]
 
 [ext_resource type="Theme" path="res://core/themes/menu_theme.tres" id="2_theme"]
-[ext_resource type="Script" path="res://core/ui/hover_text_effect.gd" id="3_hover"]
-[ext_resource type="Script" path="res://modules/main_menu/main_menu.gd" id="4_menu"]
+[ext_resource type="Script" uid="uid://e04ampg6hy11" path="res://core/ui/hover_text_effect.gd" id="3_hover"]
+[ext_resource type="Script" uid="uid://bgyeepbyopqj4" path="res://modules/main_menu/main_menu.gd" id="4_menu"]
 
 [node name="Control" type="Control" unique_id=1309525889]
 layout_mode = 3
