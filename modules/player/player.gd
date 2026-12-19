@@ -43,9 +43,12 @@ const LIGHT_TEXTURE_SIZE: int = 256
 const VISION_RADIUS_NIGHT := 200.0   # 约 4.2 瓦片
 const VISION_RADIUS_DAY := 600.0     # 12.5 瓦片
 const ENERGY_NIGHT := 1.0
-# 预生成 7 档半视野角（90°→45°，每 7.5°一档），昼夜用前 5 档、瞄准再收窄 2 档
+# 预生成 7 档半视野角（对应全角 90°→40°），按真实人眼有效视野收窄
 const FOV_STEPS := 7
-const DAY_FOV_MAX_INDEX := 4
+const HALF_FOV_DEGREES: Array[float] = [45.0, 40.0, 35.0, 30.0, 25.0, 22.0, 20.0]
+# 白天基准用最宽档（全角 90°），夜晚暗视觉管状化收窄到全角 60°
+const DAY_BASE_FOV_INDEX := 0
+const NIGHT_BASE_FOV_INDEX := 3
 # 右键瞄准：半径放大、锥角收窄、移动减速
 const AIM_RADIUS_MULT := 1.6
 const AIM_FOV_OFFSET := 2
@@ -70,8 +73,7 @@ func _setup_vision_light() -> void:
 	# 加法模式：只提亮视野，不压暗视野外
 	vision_light.blend_mode = Light2D.BLEND_MODE_ADD
 	for i in range(FOV_STEPS):
-		var half_fov_deg: float = lerp(90.0, 45.0, float(i) / (FOV_STEPS - 1))
-		_vision_textures.append(_make_vision_texture(half_fov_deg))
+		_vision_textures.append(_make_vision_texture(HALF_FOV_DEGREES[i]))
 
 ## 生成一张柔和扇形光纹理（中心 +X 为锥方向）
 func _make_vision_texture(half_fov_deg: float) -> ImageTexture:
@@ -159,8 +161,8 @@ func _update_vision() -> void:
 	vision_light.texture_scale = (radius * 2.0) / LIGHT_TEXTURE_SIZE
 	# 白天环境光充足，视野光归零；越暗光越强
 	vision_light.energy = ENERGY_NIGHT * (1.0 - day_factor)
-	# 昼夜基础索引（0→DAY_FOV_MAX_INDEX），瞄准再收窄
-	var base_index: int = clamp(round(day_factor * DAY_FOV_MAX_INDEX), 0, DAY_FOV_MAX_INDEX)
+	# 白天宽、夜晚窄（暗视觉管状化），瞄准再收窄
+	var base_index: int = round(lerp(NIGHT_BASE_FOV_INDEX, DAY_BASE_FOV_INDEX, day_factor))
 	var tex_index: int = base_index
 	if _aiming:
 		tex_index = min(base_index + AIM_FOV_OFFSET, FOV_STEPS - 1)
