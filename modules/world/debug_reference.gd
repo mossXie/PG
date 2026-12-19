@@ -28,7 +28,8 @@ func _draw() -> void:
 
 func _draw_grid() -> void:
 	var line_color := Color(1, 1, 1, 0.08)
-	var n: int = EXTENT @ TILE
+	@warning_ignore("integer_division")
+	var n: int = EXTENT / TILE
 	for i in range(-n, n + 1):
 		var p: int = i * TILE
 		draw_line(Vector2(p, -EXTENT), Vector2(p, EXTENT), line_color, 1.0)
@@ -42,7 +43,8 @@ func _draw_axes() -> void:
 func _draw_coordinates(font: Font) -> void:
 	var col := Color(1, 1, 1, 0.45)
 	var step: int = TILE * 5
-	var n: int = EXTENT @ step
+	@warning_ignore("integer_division")
+	var n: int = EXTENT / step
 	for gx in range(-n, n + 1):
 		for gy in range(-n, n + 1):
 			var pos: Vector2 = Vector2(gx * step + 4, gy * step - 4)
