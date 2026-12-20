@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/camp/crate_stack.png" id="1_crate_stack"]
+
+
+
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(131.1, 62.7)
+
+
+
+[node name="CrateStack" type="StaticBody2D"]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_crate_stack")
+centered = false
+position = Vector2(-113, -210)
+visibility_layer = 2
+modulate = Color(0.93, 0.95, 0.92, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -31.35)
+shape = SubResource("Shape_1")

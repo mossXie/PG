@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/camp/signpost.png" id="1_signpost"]
+
+
+
+[sub_resource type="CircleShape2D" id="Shape_1"]
+radius = 11
+
+
+
+[node name="Signpost" type="StaticBody2D"]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_signpost")
+centered = false
+position = Vector2(-85, -268)
+visibility_layer = 2
+modulate = Color(0.93, 0.95, 0.92, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6.05)
+shape = SubResource("Shape_1")

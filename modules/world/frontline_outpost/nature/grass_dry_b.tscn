@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/grass_dry_b.png" id="1_grass_dry_b"]
+
+
+
+
+
+[node name="GrassDryB" type="Node2D"]
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_grass_dry_b")
+centered = false
+position = Vector2(-70, -142)
+visibility_layer = 2
+modulate = Color(0.86, 0.92, 0.84, 1)

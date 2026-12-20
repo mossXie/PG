@@ -1,0 +1,209 @@
+{
+  "command_farmhouse": {
+    "name": "command_farmhouse",
+    "w": 760,
+    "h": 626,
+    "anchor_y": 599,
+    "coll_w": 620,
+    "coll_d": 132,
+    "smoke_anchors": [
+      [
+        140.0,
+        -611
+      ]
+    ],
+    "lights": [
+      {
+        "x": -30.0,
+        "y": -121,
+        "energy": 0.72,
+        "scale": 1.55,
+        "color": [
+          1.0,
+          0.72,
+          0.4
+        ]
+      },
+      {
+        "x": 140.0,
+        "y": -157,
+        "energy": 0.36,
+        "scale": 1.1,
+        "color": [
+          1.0,
+          0.68,
+          0.36
+        ]
+      }
+    ],
+    "group": "fade_building"
+  },
+  "barn_large": {
+    "name": "barn_large",
+    "w": 900,
+    "h": 666,
+    "anchor_y": 634,
+    "coll_w": 670,
+    "coll_d": 150,
+    "smoke_anchors": [],
+    "lights": [
+      {
+        "x": -20.0,
+        "y": -74,
+        "energy": 0.26,
+        "scale": 1.3,
+        "color": [
+          1.0,
+          0.62,
+          0.32
+        ]
+      }
+    ],
+    "group": "fade_building"
+  },
+  "farmhouse_ruined": {
+    "name": "farmhouse_ruined",
+    "w": 780,
+    "h": 664,
+    "anchor_y": 628,
+    "coll_w": 574,
+    "coll_d": 146,
+    "smoke_anchors": [
+      [
+        214.0,
+        -598
+      ],
+      [
+        -18.0,
+        -326
+      ]
+    ],
+    "lights": [
+      {
+        "x": -18.0,
+        "y": -316,
+        "energy": 0.42,
+        "scale": 1.45,
+        "color": [
+          1.0,
+          0.45,
+          0.18
+        ]
+      }
+    ],
+    "group": "fade_building"
+  },
+  "supply_shed": {
+    "name": "supply_shed",
+    "w": 566,
+    "h": 500,
+    "anchor_y": 474,
+    "coll_w": 396,
+    "coll_d": 110,
+    "smoke_anchors": [],
+    "lights": [],
+    "group": "fade_building"
+  },
+  "forge_shed": {
+    "name": "forge_shed",
+    "w": 600,
+    "h": 534,
+    "anchor_y": 506,
+    "coll_w": 420,
+    "coll_d": 114,
+    "smoke_anchors": [
+      [
+        -96.0,
+        -503
+      ]
+    ],
+    "lights": [
+      {
+        "x": 78.0,
+        "y": -64,
+        "energy": 1.05,
+        "scale": 1.75,
+        "color": [
+          1.0,
+          0.54,
+          0.25
+        ]
+      }
+    ],
+    "group": "fade_building"
+  },
+  "chapel_ruin": {
+    "name": "chapel_ruin",
+    "w": 700,
+    "h": 750,
+    "anchor_y": 714,
+    "coll_w": 444,
+    "coll_d": 152,
+    "smoke_anchors": [],
+    "lights": [
+      {
+        "x": -23.0,
+        "y": -98,
+        "energy": 0.36,
+        "scale": 1.32,
+        "color": [
+          1.0,
+          0.66,
+          0.36
+        ]
+      }
+    ],
+    "group": "fade_building"
+  },
+  "watchtower": {
+    "name": "watchtower",
+    "w": 440,
+    "h": 720,
+    "anchor_y": 690,
+    "coll_w": 168,
+    "coll_d": 94,
+    "smoke_anchors": [],
+    "lights": [
+      {
+        "x": -36.0,
+        "y": -418,
+        "energy": 0.34,
+        "scale": 1.05,
+        "color": [
+          1.0,
+          0.67,
+          0.36
+        ]
+      }
+    ],
+    "group": "fade_building"
+  },
+  "cottage_small": {
+    "name": "cottage_small",
+    "w": 600,
+    "h": 556,
+    "anchor_y": 524,
+    "coll_w": 406,
+    "coll_d": 112,
+    "smoke_anchors": [
+      [
+        124.0,
+        -511
+      ]
+    ],
+    "lights": [
+      {
+        "x": -128.0,
+        "y": -104,
+        "energy": 0.34,
+        "scale": 1.2,
+        "color": [
+          1.0,
+          0.68,
+          0.38
+        ]
+      }
+    ],
+    "group": "fade_building"
+  }
+}

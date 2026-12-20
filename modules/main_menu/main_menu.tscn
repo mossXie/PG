@@ -1,8 +1,18 @@
-[gd_scene format=3 uid="uid://c8sx3mrqh6bx8"]
+[gd_scene load_steps=7 format=3 uid="uid://c8sx3mrqh6bx8"]
 
 [ext_resource type="Theme" path="res://core/themes/menu_theme.tres" id="2_theme"]
 [ext_resource type="Script" uid="uid://e04ampg6hy11" path="res://core/ui/hover_text_effect.gd" id="3_hover"]
 [ext_resource type="Script" uid="uid://bgyeepbyopqj4" path="res://modules/main_menu/main_menu.gd" id="4_menu"]
+[ext_resource type="Shader" path="res://modules/main_menu/main_menu_background.gdshader" id="5_bg_shader"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/main_menu_bg.png" id="6_bg_tex"]
+
+[sub_resource type="ShaderMaterial" id="BgMat"]
+shader = ExtResource("5_bg_shader")
+shader_parameter/bg_texture = ExtResource("6_bg_tex")
+shader_parameter/image_size = Vector2(2048, 1152)
+shader_parameter/intensity = 1.0
+shader_parameter/dim_amount = 0.62
+shader_parameter/speed = 1.0
 
 [node name="Control" type="Control" unique_id=1309525889]
 layout_mode = 3
@@ -21,7 +31,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.09803922, 0.08627451, 0.07450981, 1)
+material = SubResource("BgMat")
+color = Color(1, 1, 1, 1)
 
 [node name="TitleLabel" type="Label" parent="." unique_id=571673074]
 layout_mode = 1
@@ -46,9 +57,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -36.0
-offset_top = 76.0
+offset_top = 50.0
 offset_right = 36.0
-offset_bottom = 303.0
+offset_bottom = 340.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
@@ -62,6 +73,11 @@ script = ExtResource("3_hover")
 [node name="button_new_game" type="Button" parent="MenuButtons" unique_id=735474380]
 layout_mode = 2
 text = "新游戏"
+script = ExtResource("3_hover")
+
+[node name="button_range" type="Button" parent="MenuButtons"]
+layout_mode = 2
+text = "靶场"
 script = ExtResource("3_hover")
 
 [node name="button_tutorial" type="Button" parent="MenuButtons" unique_id=1300760440]
@@ -78,3 +94,18 @@ script = ExtResource("3_hover")
 layout_mode = 2
 text = "离开游戏"
 script = ExtResource("3_hover")
+
+[node name="TutorialDialog" type="AcceptDialog" parent="."]
+visible = false
+title = "操作说明"
+size = Vector2i(700, 520)
+dialog_text = "移动：WASD / 方向键\n冲刺：Shift\n蹲伏：Ctrl\n瞄准：鼠标右键\n缩放：鼠标滚轮\n调试信息：F3\n切换携带光源：L\n\n在腐疫笼罩的战场上寻找资源、控制光源，尽量生存下去。"
+ok_button_text = "知道了"
+
+[node name="QuitDialog" type="ConfirmationDialog" parent="."]
+visible = false
+title = "离开游戏"
+size = Vector2i(420, 160)
+dialog_text = "确定要离开游戏吗？未保存的进度会丢失。"
+ok_button_text = "离开"
+cancel_button_text = "取消"

@@ -28,18 +28,31 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = 60.0
+offset_right = -120.0
+offset_bottom = -60.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
-theme_override_constants/margin_left = 120
-theme_override_constants/margin_right = 120
-theme_override_constants/margin_top = 60
-theme_override_constants/margin_bottom = 60
+theme_override_constants/separation = 14
 
 [node name="TitleLabel" type="Label" parent="MainLayout"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "设置"
 horizontal_alignment = 1
+
+[node name="Tabs" type="HBoxContainer" parent="MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DisplayTabButton" type="Button" parent="MainLayout/Tabs"]
+layout_mode = 2
+text = "显示"
+
+[node name="ControlsTabButton" type="Button" parent="MainLayout/Tabs"]
+layout_mode = 2
+text = "控制"
 
 [node name="SettingsBox" type="VBoxContainer" parent="MainLayout"]
 layout_mode = 2
@@ -98,9 +111,52 @@ text = "帧率上限"
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="GrainRow" type="HBoxContainer" parent="MainLayout/SettingsBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GrainLabel" type="Label" parent="MainLayout/SettingsBox/GrainRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 0)
+text = "胶片颗粒"
+
+[node name="GrainOption" type="OptionButton" parent="MainLayout/SettingsBox/GrainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ControlsPage" type="VBoxContainer" parent="MainLayout"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ControlsScroll" type="ScrollContainer" parent="MainLayout/ControlsPage"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ControlsList" type="VBoxContainer" parent="MainLayout/ControlsPage/ControlsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="ControlsStatus" type="Label" parent="MainLayout/ControlsPage"]
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+
+[node name="ControlsNote" type="Label" parent="MainLayout/ControlsPage"]
+layout_mode = 2
+text = "固定键：Esc 暂停/返回，鼠标滚轮缩放，F3 调试信息，L 切换携带光源（调试占位）。"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="ResetKeysButton" type="Button" parent="MainLayout/ControlsPage"]
+layout_mode = 2
+text = "恢复默认按键"
+
 [node name="BottomButtons" type="HBoxContainer" parent="MainLayout"]
 layout_mode = 2
-alignment = 0
 theme_override_constants/separation = 24
 
 [node name="BackButton" type="Button" parent="MainLayout/BottomButtons"]

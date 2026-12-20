@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://core/fonts/FusionPixel12_SC.ttf" id="1_pixel"]
+[ext_resource type="FontFile" path="res://core/fonts/NotoSansSC.ttf" id="2_fallback"]
+
+[resource]
+base_font = ExtResource("1_pixel")
+fallbacks = [ExtResource("2_fallback")]

@@ -1,0 +1,259 @@
+{
+  "tree_ancient": {
+    "name": "tree_ancient",
+    "w": 430,
+    "h": 640,
+    "anchor_y": 614,
+    "coll_r": 31.0,
+    "occ_half": [
+      81.7,
+      166.4
+    ],
+    "occ_y": -172.8,
+    "sway_amp": 0.017,
+    "shadow_rx": 45.1
+  },
+  "tree_a": {
+    "name": "tree_a",
+    "w": 370,
+    "h": 570,
+    "anchor_y": 544,
+    "coll_r": 18.5,
+    "occ_half": [
+      70.3,
+      148.2
+    ],
+    "occ_y": -153.9,
+    "sway_amp": 0.0118,
+    "shadow_rx": 38.9
+  },
+  "tree_b": {
+    "name": "tree_b",
+    "w": 390,
+    "h": 590,
+    "anchor_y": 564,
+    "coll_r": 19.5,
+    "occ_half": [
+      74.1,
+      153.4
+    ],
+    "occ_y": -159.3,
+    "sway_amp": 0.0217,
+    "shadow_rx": 40.9
+  },
+  "tree_d": {
+    "name": "tree_d",
+    "w": 290,
+    "h": 460,
+    "anchor_y": 434,
+    "coll_r": 14.5,
+    "occ_half": [
+      55.1,
+      119.6
+    ],
+    "occ_y": -124.2,
+    "sway_amp": 0.0205,
+    "shadow_rx": 30.4
+  },
+  "tree_c": {
+    "name": "tree_c",
+    "w": 320,
+    "h": 500,
+    "anchor_y": 474,
+    "coll_r": 16.0,
+    "occ_half": [
+      60.8,
+      130.0
+    ],
+    "occ_y": -135.0,
+    "sway_amp": 0.0215,
+    "shadow_rx": 33.6
+  },
+  "bush_bramble_a": {
+    "name": "bush_bramble_a",
+    "w": 250,
+    "h": 210,
+    "anchor_y": 190,
+    "coll_r": 0.0,
+    "occ_half": [
+      40.0,
+      33.6
+    ],
+    "occ_y": -35.7
+  },
+  "bush_bramble_b": {
+    "name": "bush_bramble_b",
+    "w": 280,
+    "h": 230,
+    "anchor_y": 210,
+    "coll_r": 0.0,
+    "occ_half": [
+      44.8,
+      36.8
+    ],
+    "occ_y": -39.1
+  },
+  "bush_dry_a": {
+    "name": "bush_dry_a",
+    "w": 230,
+    "h": 190,
+    "anchor_y": 170,
+    "coll_r": 0.0,
+    "occ_half": [
+      36.8,
+      30.4
+    ],
+    "occ_y": -32.3
+  },
+  "bush_dry_b": {
+    "name": "bush_dry_b",
+    "w": 250,
+    "h": 200,
+    "anchor_y": 180,
+    "coll_r": 0.0,
+    "occ_half": [
+      40.0,
+      32.0
+    ],
+    "occ_y": -34.0
+  },
+  "rock_a": {
+    "name": "rock_a",
+    "w": 250,
+    "h": 200,
+    "anchor_y": 184,
+    "coll_r": 62.5,
+    "occ_half": [
+      57.5,
+      34.0
+    ],
+    "occ_y": -32.0
+  },
+  "rock_b": {
+    "name": "rock_b",
+    "w": 190,
+    "h": 160,
+    "anchor_y": 144,
+    "coll_r": 47.5,
+    "occ_half": [
+      43.7,
+      27.2
+    ],
+    "occ_y": -25.6
+  },
+  "rock_c": {
+    "name": "rock_c",
+    "w": 300,
+    "h": 230,
+    "anchor_y": 214,
+    "coll_r": 75.0,
+    "occ_half": [
+      69.0,
+      39.1
+    ],
+    "occ_y": -36.8
+  },
+  "rock_d": {
+    "name": "rock_d",
+    "w": 150,
+    "h": 125,
+    "anchor_y": 109,
+    "coll_r": 37.5,
+    "occ_half": [
+      34.5,
+      21.2
+    ],
+    "occ_y": -20.0
+  },
+  "grass_tuft_a": {
+    "name": "grass_tuft_a",
+    "w": 128,
+    "h": 128,
+    "anchor_y": 122,
+    "coll_r": 0.0
+  },
+  "grass_tuft_b": {
+    "name": "grass_tuft_b",
+    "w": 140,
+    "h": 140,
+    "anchor_y": 134,
+    "coll_r": 0.0
+  },
+  "grass_tuft_c": {
+    "name": "grass_tuft_c",
+    "w": 120,
+    "h": 120,
+    "anchor_y": 114,
+    "coll_r": 0.0
+  },
+  "grass_dry_a": {
+    "name": "grass_dry_a",
+    "w": 128,
+    "h": 136,
+    "anchor_y": 130,
+    "coll_r": 0.0
+  },
+  "grass_dry_b": {
+    "name": "grass_dry_b",
+    "w": 140,
+    "h": 148,
+    "anchor_y": 142,
+    "coll_r": 0.0
+  },
+  "stump_a": {
+    "name": "stump_a",
+    "w": 200,
+    "h": 170,
+    "anchor_y": 150,
+    "coll_r": 48.0,
+    "occ_half": [
+      48.0,
+      25.5
+    ],
+    "occ_y": -23.8
+  },
+  "stump_b": {
+    "name": "stump_b",
+    "w": 170,
+    "h": 145,
+    "anchor_y": 125,
+    "coll_r": 40.8,
+    "occ_half": [
+      40.8,
+      21.8
+    ],
+    "occ_y": -20.3
+  },
+  "log_fallen_a": {
+    "name": "log_fallen_a",
+    "w": 370,
+    "h": 190,
+    "anchor_y": 168,
+    "coll_r": 0.0,
+    "occ_half": [
+      90.3,
+      22.8
+    ],
+    "occ_y": -41.8,
+    "coll_rect": [
+      186.5,
+      38.0
+    ]
+  },
+  "log_fallen_b": {
+    "name": "log_fallen_b",
+    "w": 330,
+    "h": 175,
+    "anchor_y": 153,
+    "coll_r": 0.0,
+    "occ_half": [
+      80.6,
+      21.0
+    ],
+    "occ_y": -38.5,
+    "coll_rect": [
+      166.7,
+      35.0
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/tree_c.png" id="1_tree_c"]
+
+
+
+[sub_resource type="CircleShape2D" id="Shape_1"]
+radius = 16
+
+
+
+[node name="TreeC" type="StaticBody2D"]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_tree_c")
+centered = false
+position = Vector2(-160, -474)
+visibility_layer = 2
+modulate = Color(0.86, 0.9, 0.86, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8.8)
+shape = SubResource("Shape_1")

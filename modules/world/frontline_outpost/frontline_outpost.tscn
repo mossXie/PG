@@ -1,0 +1,2584 @@
+[gd_scene load_steps=83 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/ground.png" id="1_ground"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/ground_overlay.png" id="2_ground_overlay"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/forest_surround.png" id="3_forest_surround"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/scorch_c.png" id="4_scorch_c"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/scorch_a.png" id="5_scorch_a"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/scorch_b.png" id="6_scorch_b"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/crater_c.png" id="7_crater_c"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/crater_a.png" id="8_crater_a"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/crater_b.png" id="9_crater_b"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/puddle_a.png" id="10_puddle_a"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/puddle_b.png" id="11_puddle_b"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/rubble_c.png" id="12_rubble_c"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/rubble_a.png" id="13_rubble_a"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/terrain/rubble_b.png" id="14_rubble_b"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/fx/mist_a.png" id="15_mist_a"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/fx/mist_b.png" id="16_mist_b"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/fx/mist_c.png" id="17_mist_c"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/buildings/command_farmhouse.tscn" id="18_command_farmhouse"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/buildings/barn_large.tscn" id="19_barn_large"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/buildings/farmhouse_ruined.tscn" id="20_farmhouse_ruined"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/buildings/supply_shed.tscn" id="21_supply_shed"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/buildings/forge_shed.tscn" id="22_forge_shed"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/buildings/chapel_ruin.tscn" id="23_chapel_ruin"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/buildings/watchtower.tscn" id="24_watchtower"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/buildings/cottage_small.tscn" id="25_cottage_small"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/fortifications/sandbag_wall_a.tscn" id="26_sandbag_wall_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/fortifications/sandbag_wall_b.tscn" id="27_sandbag_wall_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/fortifications/cheval_de_frise.tscn" id="28_cheval_de_frise"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/fortifications/fence_a.tscn" id="29_fence_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/fortifications/fence_broken.tscn" id="30_fence_broken"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/flag_french.tscn" id="31_flag_french"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/campfire.tscn" id="32_campfire"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/brazier.tscn" id="33_brazier"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/lantern_post.tscn" id="34_lantern_post"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/tent_a.tscn" id="35_tent_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/tent_b.tscn" id="36_tent_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/crate_stack.tscn" id="37_crate_stack"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/barrel_a.tscn" id="38_barrel_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/barrel_b.tscn" id="39_barrel_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/sack_pile.tscn" id="40_sack_pile"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/crate_a.tscn" id="41_crate_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/crate_b.tscn" id="42_crate_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/sack_single.tscn" id="43_sack_single"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/cannonballs.tscn" id="44_cannonballs"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/supply_cart.tscn" id="45_supply_cart"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/cannon.tscn" id="46_cannon"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/woodpile.tscn" id="47_woodpile"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/well.tscn" id="48_well"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/signpost.tscn" id="49_signpost"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/grave_stone_a.tscn" id="50_grave_stone_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/grave_cross_a.tscn" id="51_grave_cross_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/grave_stone_b.tscn" id="52_grave_stone_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/grave_cross_b.tscn" id="53_grave_cross_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/camp/grave_mound.tscn" id="54_grave_mound"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/tree_ancient.tscn" id="55_tree_ancient"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/tree_b.tscn" id="56_tree_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/tree_a.tscn" id="57_tree_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/tree_d.tscn" id="58_tree_d"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/tree_c.tscn" id="59_tree_c"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/rock_a.tscn" id="60_rock_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/rock_b.tscn" id="61_rock_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/rock_c.tscn" id="62_rock_c"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/rock_d.tscn" id="63_rock_d"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/log_fallen_a.tscn" id="64_log_fallen_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/log_fallen_b.tscn" id="65_log_fallen_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/stump_a.tscn" id="66_stump_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/stump_b.tscn" id="67_stump_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/bush_bramble_a.tscn" id="68_bush_bramble_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/bush_dry_a.tscn" id="69_bush_dry_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/bush_bramble_b.tscn" id="70_bush_bramble_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/bush_dry_b.tscn" id="71_bush_dry_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/grass_tuft_b.tscn" id="72_grass_tuft_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/grass_dry_a.tscn" id="73_grass_dry_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/grass_dry_b.tscn" id="74_grass_dry_b"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/grass_tuft_a.tscn" id="75_grass_tuft_a"]
+
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/nature/grass_tuft_c.tscn" id="76_grass_tuft_c"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/tree_d.png" id="77_tree_d"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/tree_ancient.png" id="78_tree_ancient"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/tree_b.png" id="79_tree_b"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/tree_c.png" id="80_tree_c"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/tree_a.png" id="81_tree_a"]
+
+
+
+[sub_resource type="CanvasItemMaterial" id="MistMat_1"]
+light_mode = 1
+
+
+
+[node name="FrontlineOutpost" type="Node2D"]
+visibility_layer = 2
+
+[node name="Ground" type="Polygon2D" parent="."]
+z_index = -4000
+visibility_layer = 2
+texture_repeat = 2
+texture = ExtResource("1_ground")
+polygon = PackedVector2Array(-5200, -5200, 5200, -5200, 5200, 5200, -5200, 5200)
+uv = PackedVector2Array(0, 0, 10400, 0, 10400, 10400, 0, 10400)
+
+[node name="GroundOverlay" type="Sprite2D" parent="."]
+z_index = -3900
+visibility_layer = 2
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_ground_overlay")
+
+[node name="ForestSurround" type="Sprite2D" parent="."]
+z_index = -3895
+visibility_layer = 2
+position = Vector2(0, 0)
+scale = Vector2(8, 8)
+texture = ExtResource("3_forest_surround")
+
+[node name="Decal_ScorchC_01" type="Sprite2D" parent="."]
+z_index = -3810
+position = Vector2(1000, -255)
+rotation = 0.2094
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("4_scorch_c")
+visibility_layer = 2
+
+[node name="Decal_ScorchA_01" type="Sprite2D" parent="."]
+z_index = -3810
+position = Vector2(-1340, 430)
+rotation = -0.384
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("5_scorch_a")
+visibility_layer = 2
+
+[node name="Decal_ScorchB_01" type="Sprite2D" parent="."]
+z_index = -3810
+position = Vector2(1400, 300)
+rotation = 0.6981
+scale = Vector2(1, 1)
+texture = ExtResource("6_scorch_b")
+visibility_layer = 2
+
+[node name="Decal_ScorchA_02" type="Sprite2D" parent="."]
+z_index = -3810
+position = Vector2(-1050, -200)
+rotation = 0.9599
+scale = Vector2(1, 1)
+texture = ExtResource("5_scorch_a")
+visibility_layer = 2
+
+[node name="Decal_ScorchC_02" type="Sprite2D" parent="."]
+z_index = -3810
+position = Vector2(500, -820)
+rotation = 0.4887
+scale = Vector2(1, 1)
+texture = ExtResource("4_scorch_c")
+visibility_layer = 2
+
+[node name="Decal_ScorchB_02" type="Sprite2D" parent="."]
+z_index = -3810
+position = Vector2(1220, 1180)
+rotation = -0.2793
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("6_scorch_b")
+visibility_layer = 2
+
+[node name="Decal_ScorchA_03" type="Sprite2D" parent="."]
+z_index = -3810
+position = Vector2(-600, 1460)
+rotation = 0.8378
+scale = Vector2(1, 1)
+texture = ExtResource("5_scorch_a")
+visibility_layer = 2
+
+[node name="Decal_ScorchB_03" type="Sprite2D" parent="."]
+z_index = -3810
+position = Vector2(200, 1320)
+rotation = -0.6109
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_scorch_b")
+visibility_layer = 2
+
+[node name="Decal_CraterC_01" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(-1320, 440)
+rotation = 0.2094
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("7_crater_c")
+visibility_layer = 2
+
+[node name="Decal_CraterA_01" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(1400, 330)
+rotation = -0.3142
+scale = Vector2(1, 1)
+texture = ExtResource("8_crater_a")
+visibility_layer = 2
+
+[node name="Decal_CraterB_01" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(-1410, 1160)
+rotation = 0.4887
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("9_crater_b")
+visibility_layer = 2
+
+[node name="Decal_CraterB_02" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(850, 1480)
+rotation = 0.1047
+scale = Vector2(1, 1)
+texture = ExtResource("9_crater_b")
+visibility_layer = 2
+
+[node name="Decal_CraterC_02" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(-1200, -1340)
+rotation = 0.6981
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("7_crater_c")
+visibility_layer = 2
+
+[node name="Decal_CraterA_02" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(560, -960)
+rotation = 0.2094
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("8_crater_a")
+visibility_layer = 2
+
+[node name="Decal_CraterB_03" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(-450, 1500)
+rotation = 0.9076
+scale = Vector2(1, 1)
+texture = ExtResource("9_crater_b")
+visibility_layer = 2
+
+[node name="Decal_CraterA_03" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(1280, 1280)
+rotation = 0.4189
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("8_crater_a")
+visibility_layer = 2
+
+[node name="Decal_CraterB_04" type="Sprite2D" parent="."]
+z_index = -3780
+position = Vector2(-1510, -350)
+rotation = 0.2094
+scale = Vector2(1, 1)
+texture = ExtResource("9_crater_b")
+visibility_layer = 2
+
+[node name="Decal_PuddleA_01" type="Sprite2D" parent="."]
+z_index = -3760
+position = Vector2(-72, 760)
+rotation = 0.1396
+scale = Vector2(1, 1)
+texture = ExtResource("10_puddle_a")
+visibility_layer = 2
+
+[node name="Decal_PuddleB_01" type="Sprite2D" parent="."]
+z_index = -3760
+position = Vector2(122, 1280)
+rotation = -0.2443
+scale = Vector2(1, 1)
+texture = ExtResource("11_puddle_b")
+visibility_layer = 2
+
+[node name="Decal_PuddleA_02" type="Sprite2D" parent="."]
+z_index = -3760
+position = Vector2(-482, 168)
+rotation = 0.3491
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("10_puddle_a")
+visibility_layer = 2
+
+[node name="Decal_PuddleB_02" type="Sprite2D" parent="."]
+z_index = -3760
+position = Vector2(592, 262)
+rotation = 0.0873
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("11_puddle_b")
+visibility_layer = 2
+
+[node name="Decal_PuddleA_03" type="Sprite2D" parent="."]
+z_index = -3760
+position = Vector2(762, 1140)
+rotation = -0.1396
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("10_puddle_a")
+visibility_layer = 2
+
+[node name="Decal_PuddleB_03" type="Sprite2D" parent="."]
+z_index = -3760
+position = Vector2(-762, -430)
+rotation = 0.2793
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("11_puddle_b")
+visibility_layer = 2
+
+[node name="Decal_PuddleA_04" type="Sprite2D" parent="."]
+z_index = -3760
+position = Vector2(230, -560)
+rotation = 0.2094
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("10_puddle_a")
+visibility_layer = 2
+
+[node name="Decal_PuddleB_04" type="Sprite2D" parent="."]
+z_index = -3760
+position = Vector2(-1222, 800)
+rotation = -0.1571
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("11_puddle_b")
+visibility_layer = 2
+
+[node name="Decal_RubbleC_01" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(760, -205)
+rotation = 0.2094
+scale = Vector2(1, 1)
+texture = ExtResource("12_rubble_c")
+visibility_layer = 2
+
+[node name="Decal_RubbleA_01" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(1000, -138)
+rotation = -0.3491
+scale = Vector2(1, 1)
+texture = ExtResource("13_rubble_a")
+visibility_layer = 2
+
+[node name="Decal_RubbleB_01" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(1182, -128)
+rotation = 0.6109
+scale = Vector2(1, 1)
+texture = ExtResource("14_rubble_b")
+visibility_layer = 2
+
+[node name="Decal_RubbleA_02" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(-42, -1010)
+rotation = 0.1396
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("13_rubble_a")
+visibility_layer = 2
+
+[node name="Decal_RubbleB_02" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(72, -1000)
+rotation = -0.5236
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("14_rubble_b")
+visibility_layer = 2
+
+[node name="Decal_RubbleC_02" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(560, 700)
+rotation = 0
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("12_rubble_c")
+visibility_layer = 2
+
+[node name="Decal_RubbleA_03" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(-922, -118)
+rotation = 0.1745
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("13_rubble_a")
+visibility_layer = 2
+
+[node name="Decal_RubbleB_03" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(-702, 432)
+rotation = 0.6981
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("14_rubble_b")
+visibility_layer = 2
+
+[node name="Decal_RubbleC_03" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(-382, -1138)
+rotation = 0.3491
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_rubble_c")
+visibility_layer = 2
+
+[node name="Decal_RubbleB_04" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(332, -1118)
+rotation = -0.2618
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("14_rubble_b")
+visibility_layer = 2
+
+[node name="Decal_RubbleA_04" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(1165, 700)
+rotation = 0.3491
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_rubble_a")
+visibility_layer = 2
+
+[node name="Decal_RubbleC_04" type="Sprite2D" parent="."]
+z_index = -3740
+position = Vector2(-1120, 368)
+rotation = 0.6109
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("12_rubble_c")
+visibility_layer = 2
+
+[node name="MistLow_MistA_01" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(-1300, 760)
+scale = Vector2(2.2, 1.5)
+modulate = Color(0.82, 0.89, 0.85, 0.45)
+texture = ExtResource("15_mist_a")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistB_01" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(1180, 1080)
+scale = Vector2(2, 1.4)
+modulate = Color(0.82, 0.89, 0.85, 0.42)
+texture = ExtResource("16_mist_b")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistC_01" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(40, -1500)
+scale = Vector2(2.4, 1.5)
+modulate = Color(0.82, 0.89, 0.85, 0.38)
+texture = ExtResource("17_mist_c")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistA_02" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(1350, -1000)
+scale = Vector2(2, 1.4)
+modulate = Color(0.82, 0.89, 0.85, 0.38)
+texture = ExtResource("15_mist_a")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistB_02" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(-1450, -1250)
+scale = Vector2(2.2, 1.5)
+modulate = Color(0.82, 0.89, 0.85, 0.42)
+texture = ExtResource("16_mist_b")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistC_02" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(-150, 1680)
+scale = Vector2(2.2, 1.2)
+modulate = Color(0.82, 0.89, 0.85, 0.36)
+texture = ExtResource("17_mist_c")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistB_03" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(-280, 930)
+scale = Vector2(1.3, 0.75)
+modulate = Color(0.82, 0.89, 0.85, 0.3)
+texture = ExtResource("16_mist_b")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistC_03" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(800, 565)
+scale = Vector2(1.2, 0.7)
+modulate = Color(0.82, 0.89, 0.85, 0.26)
+texture = ExtResource("17_mist_c")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistA_03" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(-850, -830)
+scale = Vector2(1.5, 0.9)
+modulate = Color(0.82, 0.89, 0.85, 0.3)
+texture = ExtResource("15_mist_a")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistC_04" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(-620, 300)
+scale = Vector2(1.4, 0.85)
+modulate = Color(0.82, 0.89, 0.85, 0.32)
+texture = ExtResource("17_mist_c")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistC_05" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(180, 760)
+scale = Vector2(1.4, 0.8)
+modulate = Color(0.82, 0.89, 0.85, 0.32)
+texture = ExtResource("17_mist_c")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistA_04" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(520, 930)
+scale = Vector2(1.3, 0.75)
+modulate = Color(0.82, 0.89, 0.85, 0.3)
+texture = ExtResource("15_mist_a")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistLow_MistB_04" type="Sprite2D" parent="."]
+z_index = -3440
+position = Vector2(680, 240)
+scale = Vector2(1.2, 0.75)
+modulate = Color(0.82, 0.89, 0.85, 0.3)
+texture = ExtResource("16_mist_b")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistHigh_MistA_01" type="Sprite2D" parent="."]
+z_index = 3100
+position = Vector2(-1500, 200)
+scale = Vector2(1.5, 1.9)
+modulate = Color(0.82, 0.89, 0.85, 0.2)
+texture = ExtResource("15_mist_a")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistHigh_MistB_01" type="Sprite2D" parent="."]
+z_index = 3100
+position = Vector2(1500, 500)
+scale = Vector2(1.5, 1.9)
+modulate = Color(0.82, 0.89, 0.85, 0.2)
+texture = ExtResource("16_mist_b")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistHigh_MistC_01" type="Sprite2D" parent="."]
+z_index = 3100
+position = Vector2(300, -1650)
+scale = Vector2(2.2, 1.2)
+modulate = Color(0.82, 0.89, 0.85, 0.2)
+texture = ExtResource("17_mist_c")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistHigh_MistA_02" type="Sprite2D" parent="."]
+z_index = 3100
+position = Vector2(-500, 1620)
+scale = Vector2(2.2, 1.2)
+modulate = Color(0.82, 0.89, 0.85, 0.19)
+texture = ExtResource("15_mist_a")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistHigh_MistB_02" type="Sprite2D" parent="."]
+z_index = 3100
+position = Vector2(-1100, -1000)
+scale = Vector2(1.5, 1.2)
+modulate = Color(0.82, 0.89, 0.85, 0.17)
+texture = ExtResource("16_mist_b")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="MistHigh_MistC_02" type="Sprite2D" parent="."]
+z_index = 3100
+position = Vector2(1200, -1000)
+scale = Vector2(1.6, 1.2)
+modulate = Color(0.82, 0.89, 0.85, 0.17)
+texture = ExtResource("17_mist_c")
+material = SubResource("MistMat_1")
+visibility_layer = 2
+
+[node name="Bld_CommandFarmhouse" parent="." instance=ExtResource("18_command_farmhouse")]
+position = Vector2(120, 40)
+z_index = 40
+scale = Vector2(0.82, 0.82)
+
+[node name="Bld_BarnLarge" parent="." instance=ExtResource("19_barn_large")]
+position = Vector2(-960, -240)
+z_index = -240
+scale = Vector2(0.8, 0.8)
+
+[node name="Bld_FarmhouseRuined" parent="." instance=ExtResource("20_farmhouse_ruined")]
+position = Vector2(1030, -290)
+z_index = -290
+scale = Vector2(0.8, 0.8)
+
+[node name="Bld_SupplyShed" parent="." instance=ExtResource("21_supply_shed")]
+position = Vector2(-690, 570)
+z_index = 570
+scale = Vector2(0.8, 0.8)
+
+[node name="Bld_ForgeShed" parent="." instance=ExtResource("22_forge_shed")]
+position = Vector2(700, 515)
+z_index = 515
+scale = Vector2(0.8, 0.8)
+
+[node name="Bld_ChapelRuin" parent="." instance=ExtResource("23_chapel_ruin")]
+position = Vector2(-180, -1130)
+z_index = -1130
+scale = Vector2(0.84, 0.84)
+
+[node name="Bld_Watchtower" parent="." instance=ExtResource("24_watchtower")]
+position = Vector2(1190, 790)
+z_index = 790
+scale = Vector2(0.84, 0.84)
+
+[node name="Bld_CottageSmall" parent="." instance=ExtResource("25_cottage_small")]
+position = Vector2(80, 1160)
+z_index = 1160
+scale = Vector2(0.82, 0.82)
+
+[node name="Fort_SandbagWallA_01" parent="." instance=ExtResource("26_sandbag_wall_a")]
+position = Vector2(-185, 885)
+z_index = 885
+scale = Vector2(0.95, 0.95)
+rotation = 0.03
+
+[node name="Fort_SandbagWallB_01" parent="." instance=ExtResource("27_sandbag_wall_b")]
+position = Vector2(252, 890)
+z_index = 890
+scale = Vector2(0.95, 0.95)
+rotation = -0.05
+
+[node name="Fort_ChevalDeFrise_01" parent="." instance=ExtResource("28_cheval_de_frise")]
+position = Vector2(35, 922)
+z_index = 922
+scale = Vector2(0.92, 0.92)
+
+[node name="Fort_ChevalDeFrise_02" parent="." instance=ExtResource("28_cheval_de_frise")]
+position = Vector2(-485, 756)
+z_index = 756
+scale = Vector2(0.85, 0.85)
+rotation = -0.18
+
+[node name="Fort_ChevalDeFrise_03" parent="." instance=ExtResource("28_cheval_de_frise")]
+position = Vector2(832, 706)
+z_index = 706
+scale = Vector2(0.85, 0.85)
+rotation = 0.14
+
+[node name="Fort_SandbagWallB_02" parent="." instance=ExtResource("27_sandbag_wall_b")]
+position = Vector2(760, 736)
+z_index = 736
+scale = Vector2(0.9, 0.9)
+rotation = -0.16
+
+[node name="Fort_SandbagWallA_02" parent="." instance=ExtResource("26_sandbag_wall_a")]
+position = Vector2(-822, 302)
+z_index = 302
+scale = Vector2(0.85, 0.85)
+rotation = 0.1
+
+[node name="Fort_FenceA_01" parent="." instance=ExtResource("29_fence_a")]
+position = Vector2(-1400, -420)
+z_index = -420
+rotation = 0.03
+
+[node name="Fort_FenceA_02" parent="." instance=ExtResource("29_fence_a")]
+position = Vector2(-1450, -250)
+z_index = -250
+rotation = 0.04
+
+[node name="Fort_FenceBroken_01" parent="." instance=ExtResource("30_fence_broken")]
+position = Vector2(-1300, -580)
+z_index = -580
+rotation = -0.05
+
+[node name="Fort_FenceA_03" parent="." instance=ExtResource("29_fence_a")]
+position = Vector2(250, 1238)
+z_index = 1238
+
+[node name="Fort_FenceBroken_02" parent="." instance=ExtResource("30_fence_broken")]
+position = Vector2(426, 1246)
+z_index = 1246
+rotation = 0.03
+
+[node name="Fort_FenceA_04" parent="." instance=ExtResource("29_fence_a")]
+position = Vector2(560, 1216)
+z_index = 1216
+rotation = -0.04
+
+[node name="Fort_FenceA_05" parent="." instance=ExtResource("29_fence_a")]
+position = Vector2(1300, 222)
+z_index = 222
+rotation = 0.02
+
+[node name="Fort_FenceBroken_03" parent="." instance=ExtResource("30_fence_broken")]
+position = Vector2(1310, 392)
+z_index = 392
+rotation = -0.03
+
+[node name="Fort_FenceA_06" parent="." instance=ExtResource("29_fence_a")]
+position = Vector2(-1172, 1342)
+z_index = 1342
+rotation = 0.02
+
+[node name="Fort_FenceBroken_04" parent="." instance=ExtResource("30_fence_broken")]
+position = Vector2(-1200, 1472)
+z_index = 1472
+rotation = -0.04
+
+[node name="Fort_FenceA_07" parent="." instance=ExtResource("29_fence_a")]
+position = Vector2(530, -852)
+z_index = -852
+rotation = 0.06
+
+[node name="Camp_FlagFrench_01" parent="." instance=ExtResource("31_flag_french")]
+position = Vector2(285, 122)
+z_index = 122
+scale = Vector2(0.92, 0.92)
+
+[node name="Camp_FlagFrench_02" parent="." instance=ExtResource("31_flag_french")]
+position = Vector2(960, 838)
+z_index = 838
+scale = Vector2(0.78, 0.78)
+
+[node name="Camp_Campfire_01" parent="." instance=ExtResource("32_campfire")]
+position = Vector2(30, 352)
+z_index = 352
+
+[node name="Camp_Campfire_02" parent="." instance=ExtResource("32_campfire")]
+position = Vector2(520, 675)
+z_index = 675
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_Brazier_01" parent="." instance=ExtResource("33_brazier")]
+position = Vector2(-35, -1052)
+z_index = -1052
+scale = Vector2(0.95, 0.95)
+
+[node name="Camp_Brazier_02" parent="." instance=ExtResource("33_brazier")]
+position = Vector2(1055, 892)
+z_index = 892
+scale = Vector2(0.95, 0.95)
+
+[node name="Camp_LanternPost_01" parent="." instance=ExtResource("34_lantern_post")]
+position = Vector2(-150, 650)
+z_index = 650
+scale = Vector2(0.95, 0.95)
+
+[node name="Camp_LanternPost_02" parent="." instance=ExtResource("34_lantern_post")]
+position = Vector2(575, 560)
+z_index = 560
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_LanternPost_03" parent="." instance=ExtResource("34_lantern_post")]
+position = Vector2(-255, -760)
+z_index = -760
+scale = Vector2(0.92, 0.92)
+
+[node name="Camp_LanternPost_04" parent="." instance=ExtResource("34_lantern_post")]
+position = Vector2(215, 1010)
+z_index = 1010
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_TentA_01" parent="." instance=ExtResource("35_tent_a")]
+position = Vector2(382, 500)
+z_index = 500
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_TentB_01" parent="." instance=ExtResource("36_tent_b")]
+position = Vector2(305, 318)
+z_index = 318
+scale = Vector2(0.84, 0.84)
+
+[node name="Camp_TentB_02" parent="." instance=ExtResource("36_tent_b")]
+position = Vector2(305, 812)
+z_index = 812
+scale = Vector2(0.84, 0.84)
+rotation = 0.06
+
+[node name="Camp_CrateStack_01" parent="." instance=ExtResource("37_crate_stack")]
+position = Vector2(-165, 150)
+z_index = 150
+scale = Vector2(0.92, 0.92)
+
+[node name="Camp_BarrelA_01" parent="." instance=ExtResource("38_barrel_a")]
+position = Vector2(-232, 196)
+z_index = 196
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_BarrelB_01" parent="." instance=ExtResource("39_barrel_b")]
+position = Vector2(-142, 212)
+z_index = 212
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_SackPile_01" parent="." instance=ExtResource("40_sack_pile")]
+position = Vector2(-62, 196)
+z_index = 196
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_CrateA_01" parent="." instance=ExtResource("41_crate_a")]
+position = Vector2(250, 82)
+z_index = 82
+scale = Vector2(0.84, 0.84)
+
+[node name="Camp_CrateB_01" parent="." instance=ExtResource("42_crate_b")]
+position = Vector2(322, 205)
+z_index = 205
+scale = Vector2(0.82, 0.82)
+
+[node name="Camp_BarrelA_02" parent="." instance=ExtResource("38_barrel_a")]
+position = Vector2(352, 238)
+z_index = 238
+scale = Vector2(0.82, 0.82)
+
+[node name="Camp_CrateA_02" parent="." instance=ExtResource("41_crate_a")]
+position = Vector2(400, 704)
+z_index = 704
+scale = Vector2(0.8, 0.8)
+rotation = 0.1
+
+[node name="Camp_SackSingle_01" parent="." instance=ExtResource("43_sack_single")]
+position = Vector2(456, 642)
+z_index = 642
+scale = Vector2(0.85, 0.85)
+rotation = -0.1
+
+[node name="Camp_Cannonballs_01" parent="." instance=ExtResource("44_cannonballs")]
+position = Vector2(632, 646)
+z_index = 646
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_CrateStack_02" parent="." instance=ExtResource("37_crate_stack")]
+position = Vector2(-610, 690)
+z_index = 690
+scale = Vector2(0.82, 0.82)
+
+[node name="Camp_BarrelB_02" parent="." instance=ExtResource("39_barrel_b")]
+position = Vector2(-460, 655)
+z_index = 655
+scale = Vector2(0.85, 0.85)
+
+[node name="Camp_SackPile_02" parent="." instance=ExtResource("40_sack_pile")]
+position = Vector2(-512, 700)
+z_index = 700
+scale = Vector2(0.8, 0.8)
+
+[node name="Camp_SupplyCart_01" parent="." instance=ExtResource("45_supply_cart")]
+position = Vector2(-398, 232)
+z_index = 232
+scale = Vector2(0.8, 0.8)
+rotation = 0.04
+
+[node name="Camp_SupplyCart_02" parent="." instance=ExtResource("45_supply_cart")]
+position = Vector2(852, 610)
+z_index = 610
+scale = Vector2(0.74, 0.74)
+rotation = -0.06
+
+[node name="Camp_Cannon_01" parent="." instance=ExtResource("46_cannon")]
+position = Vector2(-350, 472)
+z_index = 472
+scale = Vector2(0.88, 0.88)
+
+[node name="Camp_Cannon_02" parent="." instance=ExtResource("46_cannon")]
+position = Vector2(748, 888)
+z_index = 888
+scale = Vector2(0.86, 0.86)
+rotation = -0.12
+
+[node name="Camp_Woodpile_01" parent="." instance=ExtResource("47_woodpile")]
+position = Vector2(886, 546)
+z_index = 546
+scale = Vector2(0.8, 0.8)
+
+[node name="Camp_Well_01" parent="." instance=ExtResource("48_well")]
+position = Vector2(360, 1006)
+z_index = 1006
+scale = Vector2(0.82, 0.82)
+
+[node name="Camp_Signpost_01" parent="." instance=ExtResource("49_signpost")]
+position = Vector2(195, 722)
+z_index = 722
+scale = Vector2(0.86, 0.86)
+
+[node name="Camp_GraveStoneA_01" parent="." instance=ExtResource("50_grave_stone_a")]
+position = Vector2(-500, -1065)
+z_index = -1065
+scale = Vector2(0.88, 0.88)
+
+[node name="Camp_GraveCrossA_01" parent="." instance=ExtResource("51_grave_cross_a")]
+position = Vector2(-556, -1004)
+z_index = -1004
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_GraveStoneB_01" parent="." instance=ExtResource("52_grave_stone_b")]
+position = Vector2(-455, -985)
+z_index = -985
+scale = Vector2(0.9, 0.9)
+
+[node name="Camp_GraveCrossB_01" parent="." instance=ExtResource("53_grave_cross_b")]
+position = Vector2(-390, -1050)
+z_index = -1050
+scale = Vector2(0.86, 0.86)
+
+[node name="Camp_GraveMound_01" parent="." instance=ExtResource("54_grave_mound")]
+position = Vector2(-495, -940)
+z_index = -940
+scale = Vector2(0.95, 0.95)
+
+[node name="Camp_GraveMound_02" parent="." instance=ExtResource("54_grave_mound")]
+position = Vector2(-610, -1074)
+z_index = -1074
+scale = Vector2(0.95, 0.95)
+
+[node name="Camp_GraveStoneB_02" parent="." instance=ExtResource("52_grave_stone_b")]
+position = Vector2(96, -1050)
+z_index = -1050
+scale = Vector2(0.88, 0.88)
+
+[node name="Camp_GraveCrossA_02" parent="." instance=ExtResource("51_grave_cross_a")]
+position = Vector2(155, -1080)
+z_index = -1080
+scale = Vector2(0.88, 0.88)
+
+[node name="Camp_GraveMound_03" parent="." instance=ExtResource("54_grave_mound")]
+position = Vector2(130, -990)
+z_index = -990
+scale = Vector2(0.95, 0.95)
+
+[node name="Camp_GraveCrossB_02" parent="." instance=ExtResource("53_grave_cross_b")]
+position = Vector2(198, -1020)
+z_index = -1020
+scale = Vector2(0.86, 0.86)
+
+[node name="Camp_GraveStoneA_02" parent="." instance=ExtResource("50_grave_stone_a")]
+position = Vector2(58, -965)
+z_index = -965
+scale = Vector2(0.86, 0.86)
+
+[node name="Tree_TreeAncient_01" parent="." instance=ExtResource("55_tree_ancient")]
+position = Vector2(-1620, -1040)
+z_index = -1040
+scale = Vector2(1.05, 1.05)
+
+[node name="Tree_TreeB_01" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(-1740, -810)
+z_index = -810
+
+[node name="Tree_TreeA_01" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(-1480, -1310)
+z_index = -1310
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeD_01" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-1780, -1190)
+z_index = -1190
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeB_02" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(-1180, -1630)
+z_index = -1630
+scale = Vector2(1.05, 1.05)
+
+[node name="Tree_TreeC_01" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(-820, -1740)
+z_index = -1740
+
+[node name="Tree_TreeA_02" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(-1720, -350)
+z_index = -350
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeB_03" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(-1560, 30)
+z_index = 30
+
+[node name="Tree_TreeD_02" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-1700, 470)
+z_index = 470
+
+[node name="Tree_TreeA_03" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(-1560, 900)
+z_index = 900
+scale = Vector2(1.05, 1.05)
+
+[node name="Tree_TreeC_02" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(-1740, 1290)
+z_index = 1290
+
+[node name="Tree_TreeAncient_02" parent="." instance=ExtResource("55_tree_ancient")]
+position = Vector2(-1480, 1500)
+z_index = 1500
+
+[node name="Tree_TreeC_03" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(-1180, 1740)
+z_index = 1740
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeA_04" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(-820, 1800)
+z_index = 1800
+
+[node name="Tree_TreeD_03" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-1100, 1150)
+z_index = 1150
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeB_04" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(-1250, 820)
+z_index = 820
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeC_04" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(-1430, 520)
+z_index = 520
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeB_05" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(-1180, -350)
+z_index = -350
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeA_05" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(-1020, -1330)
+z_index = -1330
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeD_04" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-700, -1250)
+z_index = -1250
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeC_05" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(-620, -1050)
+z_index = -1050
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeD_05" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-380, -1810)
+z_index = -1810
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeB_06" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(10, -1760)
+z_index = -1760
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeA_06" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(390, -1700)
+z_index = -1700
+scale = Vector2(1.05, 1.05)
+
+[node name="Tree_TreeC_06" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(760, -1480)
+z_index = -1480
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeD_06" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(1080, -1500)
+z_index = -1500
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeAncient_03" parent="." instance=ExtResource("55_tree_ancient")]
+position = Vector2(1500, -1300)
+z_index = -1300
+
+[node name="Tree_TreeB_07" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(1710, -1030)
+z_index = -1030
+
+[node name="Tree_TreeA_07" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(1650, -600)
+z_index = -600
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeC_07" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(1700, -180)
+z_index = -180
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeB_08" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(1580, 230)
+z_index = 230
+
+[node name="Tree_TreeD_07" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(1720, 700)
+z_index = 700
+
+[node name="Tree_TreeA_08" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(1500, 1130)
+z_index = 1130
+
+[node name="Tree_TreeAncient_04" parent="." instance=ExtResource("55_tree_ancient")]
+position = Vector2(1600, 1540)
+z_index = 1540
+
+[node name="Tree_TreeB_09" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(1180, 1760)
+z_index = 1760
+
+[node name="Tree_TreeC_08" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(760, 1800)
+z_index = 1800
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeA_09" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(360, 1760)
+z_index = 1760
+
+[node name="Tree_TreeD_08" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-50, 1830)
+z_index = 1830
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeD_09" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(188, 1490)
+z_index = 1490
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeB_10" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(-380, 1600)
+z_index = 1600
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeA_10" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(900, 940)
+z_index = 940
+scale = Vector2(0.92, 0.92)
+
+[node name="Tree_TreeD_10" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(1320, 480)
+z_index = 480
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeD_11" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(1490, 100)
+z_index = 100
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeB_11" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(-720, 1120)
+z_index = 1120
+scale = Vector2(0.92, 0.92)
+
+[node name="Tree_TreeC_09" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(560, 1370)
+z_index = 1370
+scale = Vector2(0.88, 0.88)
+
+[node name="Tree_TreeA_11" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(-980, 1560)
+z_index = 1560
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeB_12" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(1040, 1480)
+z_index = 1480
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeC_10" parent="." instance=ExtResource("59_tree_c")]
+position = Vector2(-1130, -1080)
+z_index = -1080
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeD_12" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-1150, -900)
+z_index = -900
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeA_12" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(-900, -1130)
+z_index = -1130
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeD_13" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-430, -620)
+z_index = -620
+scale = Vector2(0.9, 0.9)
+
+[node name="Tree_TreeB_13" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(-900, 820)
+z_index = 820
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeD_14" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(-1010, 990)
+z_index = 990
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeA_13" parent="." instance=ExtResource("57_tree_a")]
+position = Vector2(1430, -880)
+z_index = -880
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeD_15" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(1250, -930)
+z_index = -930
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeD_16" parent="." instance=ExtResource("58_tree_d")]
+position = Vector2(1510, 560)
+z_index = 560
+scale = Vector2(0.95, 0.95)
+
+[node name="Tree_TreeB_14" parent="." instance=ExtResource("56_tree_b")]
+position = Vector2(1180, 1370)
+z_index = 1370
+scale = Vector2(0.92, 0.92)
+
+[node name="Rock_RockA_01" parent="." instance=ExtResource("60_rock_a")]
+position = Vector2(-1460, -120)
+z_index = -120
+rotation = 0.15
+
+[node name="Rock_RockB_01" parent="." instance=ExtResource("61_rock_b")]
+position = Vector2(-1230, 660)
+z_index = 660
+scale = Vector2(0.9, 0.9)
+rotation = -0.2
+
+[node name="Rock_RockA_02" parent="." instance=ExtResource("60_rock_a")]
+position = Vector2(1330, 640)
+z_index = 640
+scale = Vector2(0.9, 0.9)
+rotation = 0.3
+
+[node name="Rock_RockB_02" parent="." instance=ExtResource("61_rock_b")]
+position = Vector2(1460, 890)
+z_index = 890
+scale = Vector2(0.95, 0.95)
+rotation = 0.1
+
+[node name="Rock_RockC_01" parent="." instance=ExtResource("62_rock_c")]
+position = Vector2(-870, 1210)
+z_index = 1210
+scale = Vector2(0.9, 0.9)
+
+[node name="Rock_RockA_03" parent="." instance=ExtResource("60_rock_a")]
+position = Vector2(1140, 1480)
+z_index = 1480
+scale = Vector2(0.95, 0.95)
+rotation = -0.2
+
+[node name="Rock_RockB_03" parent="." instance=ExtResource("61_rock_b")]
+position = Vector2(-500, -1460)
+z_index = -1460
+rotation = 0.2
+
+[node name="Rock_RockA_04" parent="." instance=ExtResource("60_rock_a")]
+position = Vector2(640, -1300)
+z_index = -1300
+scale = Vector2(0.95, 0.95)
+
+[node name="Rock_RockC_02" parent="." instance=ExtResource("62_rock_c")]
+position = Vector2(1600, -1470)
+z_index = -1470
+scale = Vector2(0.85, 0.85)
+rotation = 0.2
+
+[node name="Rock_RockB_04" parent="." instance=ExtResource("61_rock_b")]
+position = Vector2(-1560, 1340)
+z_index = 1340
+
+[node name="Rock_RockD_01" parent="." instance=ExtResource("63_rock_d")]
+position = Vector2(240, 1380)
+z_index = 1380
+scale = Vector2(0.9, 0.9)
+
+[node name="Rock_RockD_02" parent="." instance=ExtResource("63_rock_d")]
+position = Vector2(-1060, -1040)
+z_index = -1040
+scale = Vector2(0.9, 0.9)
+rotation = 0.1
+
+[node name="Rock_RockD_03" parent="." instance=ExtResource("63_rock_d")]
+position = Vector2(1310, 250)
+z_index = 250
+scale = Vector2(0.9, 0.9)
+rotation = -0.1
+
+[node name="Rock_RockD_04" parent="." instance=ExtResource("63_rock_d")]
+position = Vector2(-660, 840)
+z_index = 840
+scale = Vector2(0.9, 0.9)
+rotation = 0.3
+
+[node name="Rock_RockB_05" parent="." instance=ExtResource("61_rock_b")]
+position = Vector2(900, 1320)
+z_index = 1320
+scale = Vector2(0.9, 0.9)
+
+[node name="Rock_RockD_05" parent="." instance=ExtResource("63_rock_d")]
+position = Vector2(1560, 1290)
+z_index = 1290
+scale = Vector2(0.85, 0.85)
+rotation = 0.2
+
+[node name="Log_LogFallenA_01" parent="." instance=ExtResource("64_log_fallen_a")]
+position = Vector2(-1290, 1436)
+z_index = 1436
+rotation = 0.25
+
+[node name="Log_LogFallenB_01" parent="." instance=ExtResource("65_log_fallen_b")]
+position = Vector2(840, -1180)
+z_index = -1180
+scale = Vector2(0.9, 0.9)
+rotation = -0.35
+
+[node name="Log_LogFallenA_02" parent="." instance=ExtResource("64_log_fallen_a")]
+position = Vector2(-920, 1520)
+z_index = 1520
+scale = Vector2(0.9, 0.9)
+rotation = -0.2
+
+[node name="Log_LogFallenB_02" parent="." instance=ExtResource("65_log_fallen_b")]
+position = Vector2(1480, -1350)
+z_index = -1350
+scale = Vector2(0.95, 0.95)
+rotation = 0.5
+
+[node name="Log_LogFallenA_03" parent="." instance=ExtResource("64_log_fallen_a")]
+position = Vector2(640, 1260)
+z_index = 1260
+scale = Vector2(0.85, 0.85)
+rotation = 0.9
+
+[node name="Log_LogFallenB_03" parent="." instance=ExtResource("65_log_fallen_b")]
+position = Vector2(-1200, -700)
+z_index = -700
+scale = Vector2(0.9, 0.9)
+rotation = -0.6
+
+[node name="Stump_StumpA_01" parent="." instance=ExtResource("66_stump_a")]
+position = Vector2(-360, 1470)
+z_index = 1470
+scale = Vector2(0.9, 0.9)
+
+[node name="Stump_StumpB_01" parent="." instance=ExtResource("67_stump_b")]
+position = Vector2(1340, 1260)
+z_index = 1260
+scale = Vector2(0.9, 0.9)
+
+[node name="Stump_StumpA_02" parent="." instance=ExtResource("66_stump_a")]
+position = Vector2(-1170, -860)
+z_index = -860
+scale = Vector2(0.85, 0.85)
+
+[node name="Stump_StumpB_02" parent="." instance=ExtResource("67_stump_b")]
+position = Vector2(770, 1350)
+z_index = 1350
+scale = Vector2(0.85, 0.85)
+
+[node name="Stump_StumpA_03" parent="." instance=ExtResource("66_stump_a")]
+position = Vector2(1440, 120)
+z_index = 120
+scale = Vector2(0.85, 0.85)
+
+[node name="Stump_StumpB_03" parent="." instance=ExtResource("67_stump_b")]
+position = Vector2(590, -1440)
+z_index = -1440
+scale = Vector2(0.9, 0.9)
+
+[node name="Stump_StumpA_04" parent="." instance=ExtResource("66_stump_a")]
+position = Vector2(-750, 1250)
+z_index = 1250
+scale = Vector2(0.8, 0.8)
+
+[node name="Stump_StumpB_04" parent="." instance=ExtResource("67_stump_b")]
+position = Vector2(1280, 1420)
+z_index = 1420
+scale = Vector2(0.85, 0.85)
+
+[node name="Bush_BushBrambleA_01" parent="." instance=ExtResource("68_bush_bramble_a")]
+position = Vector2(-1360, -260)
+z_index = -260
+
+[node name="Bush_BushDryA_01" parent="." instance=ExtResource("69_bush_dry_a")]
+position = Vector2(-1500, 250)
+z_index = 250
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushBrambleB_01" parent="." instance=ExtResource("70_bush_bramble_b")]
+position = Vector2(-1410, 720)
+z_index = 720
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushDryB_01" parent="." instance=ExtResource("71_bush_dry_b")]
+position = Vector2(-1240, 1320)
+z_index = 1320
+
+[node name="Bush_BushBrambleA_02" parent="." instance=ExtResource("68_bush_bramble_a")]
+position = Vector2(-980, 1500)
+z_index = 1500
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushDryA_02" parent="." instance=ExtResource("69_bush_dry_a")]
+position = Vector2(-620, 1660)
+z_index = 1660
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushBrambleB_02" parent="." instance=ExtResource("70_bush_bramble_b")]
+position = Vector2(-300, 1620)
+z_index = 1620
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushDryB_02" parent="." instance=ExtResource("71_bush_dry_b")]
+position = Vector2(180, 1560)
+z_index = 1560
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushBrambleA_03" parent="." instance=ExtResource("68_bush_bramble_a")]
+position = Vector2(560, -1630)
+z_index = -1630
+
+[node name="Bush_BushDryA_03" parent="." instance=ExtResource("69_bush_dry_a")]
+position = Vector2(300, -1580)
+z_index = -1580
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushBrambleB_03" parent="." instance=ExtResource("70_bush_bramble_b")]
+position = Vector2(840, -1250)
+z_index = -1250
+
+[node name="Bush_BushDryB_03" parent="." instance=ExtResource("71_bush_dry_b")]
+position = Vector2(1220, -1280)
+z_index = -1280
+
+[node name="Bush_BushBrambleA_04" parent="." instance=ExtResource("68_bush_bramble_a")]
+position = Vector2(1350, 1040)
+z_index = 1040
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushDryA_04" parent="." instance=ExtResource("69_bush_dry_a")]
+position = Vector2(1430, 1320)
+z_index = 1320
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushBrambleB_04" parent="." instance=ExtResource("70_bush_bramble_b")]
+position = Vector2(1020, 1330)
+z_index = 1330
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushDryB_04" parent="." instance=ExtResource("71_bush_dry_b")]
+position = Vector2(1470, -260)
+z_index = -260
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushBrambleA_05" parent="." instance=ExtResource("68_bush_bramble_a")]
+position = Vector2(750, 1180)
+z_index = 1180
+scale = Vector2(0.9, 0.9)
+
+[node name="Bush_BushDryA_05" parent="." instance=ExtResource("69_bush_dry_a")]
+position = Vector2(-860, 730)
+z_index = 730
+scale = Vector2(0.9, 0.9)
+
+[node name="Bush_BushBrambleB_05" parent="." instance=ExtResource("70_bush_bramble_b")]
+position = Vector2(-1550, -520)
+z_index = -520
+
+[node name="Bush_BushDryB_05" parent="." instance=ExtResource("71_bush_dry_b")]
+position = Vector2(200, -1480)
+z_index = -1480
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushBrambleA_06" parent="." instance=ExtResource("68_bush_bramble_a")]
+position = Vector2(-1280, -1050)
+z_index = -1050
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush_BushDryA_06" parent="." instance=ExtResource("69_bush_dry_a")]
+position = Vector2(-90, 1460)
+z_index = 1460
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassTuftB_01" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(-260, 610)
+z_index = 610
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassDryA_01" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(190, 760)
+z_index = 760
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassDryB_01" parent="." instance=ExtResource("74_grass_dry_b")]
+position = Vector2(-80, 880)
+z_index = 880
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftA_01" parent="." instance=ExtResource("75_grass_tuft_a")]
+position = Vector2(330, 990)
+z_index = 990
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassDryA_02" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(450, 900)
+z_index = 900
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftC_01" parent="." instance=ExtResource("76_grass_tuft_c")]
+position = Vector2(600, 820)
+z_index = 820
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassTuftB_02" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(-430, 690)
+z_index = 690
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassDryB_02" parent="." instance=ExtResource("74_grass_dry_b")]
+position = Vector2(-500, 420)
+z_index = 420
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassTuftA_02" parent="." instance=ExtResource("75_grass_tuft_a")]
+position = Vector2(-300, 300)
+z_index = 300
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassTuftB_03" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(430, 280)
+z_index = 280
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassDryA_03" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(630, 180)
+z_index = 180
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftC_02" parent="." instance=ExtResource("76_grass_tuft_c")]
+position = Vector2(250, -120)
+z_index = -120
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassTuftB_04" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(-520, -60)
+z_index = -60
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassDryA_04" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(-720, 130)
+z_index = 130
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftA_03" parent="." instance=ExtResource("75_grass_tuft_a")]
+position = Vector2(-980, 620)
+z_index = 620
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassDryB_03" parent="." instance=ExtResource("74_grass_dry_b")]
+position = Vector2(-1100, 760)
+z_index = 760
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassTuftB_05" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(1060, 520)
+z_index = 520
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassDryA_05" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(1210, 650)
+z_index = 650
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftC_03" parent="." instance=ExtResource("76_grass_tuft_c")]
+position = Vector2(1250, 860)
+z_index = 860
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassDryB_04" parent="." instance=ExtResource("74_grass_dry_b")]
+position = Vector2(680, 1120)
+z_index = 1120
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftA_04" parent="." instance=ExtResource("75_grass_tuft_a")]
+position = Vector2(520, 1280)
+z_index = 1280
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftB_06" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(-50, 1220)
+z_index = 1220
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassDryA_06" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(-350, 1300)
+z_index = 1300
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassTuftC_04" parent="." instance=ExtResource("76_grass_tuft_c")]
+position = Vector2(-920, -60)
+z_index = -60
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassDryB_05" parent="." instance=ExtResource("74_grass_dry_b")]
+position = Vector2(-1170, -640)
+z_index = -640
+scale = Vector2(0.9, 0.9)
+
+[node name="Grass_GrassTuftA_05" parent="." instance=ExtResource("75_grass_tuft_a")]
+position = Vector2(-560, -1180)
+z_index = -1180
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftB_07" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(250, -1080)
+z_index = -1080
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassDryA_07" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(800, -1050)
+z_index = -1050
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftB_08" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(1280, -800)
+z_index = -800
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassDryA_08" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(-1550, 1150)
+z_index = 1150
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassTuftB_09" parent="." instance=ExtResource("72_grass_tuft_b")]
+position = Vector2(1500, 800)
+z_index = 800
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassDryB_06" parent="." instance=ExtResource("74_grass_dry_b")]
+position = Vector2(-1020, 1560)
+z_index = 1560
+scale = Vector2(0.85, 0.85)
+
+[node name="Grass_GrassTuftA_06" parent="." instance=ExtResource("75_grass_tuft_a")]
+position = Vector2(-160, 150)
+z_index = 150
+scale = Vector2(0.8, 0.8)
+
+[node name="Grass_GrassDryA_09" parent="." instance=ExtResource("73_grass_dry_a")]
+position = Vector2(350, 1000)
+z_index = 1000
+scale = Vector2(0.8, 0.8)
+
+[node name="EdgeTree_TreeD_01" type="Sprite2D" parent="."]
+z_index = -2314
+scale = Vector2(0.871, 0.871)
+centered = false
+position = Vector2(1628.005, -2691.714)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_01" type="Sprite2D" parent="."]
+z_index = -2363
+scale = Vector2(0.869, 0.869)
+centered = false
+position = Vector2(-1275.235, -2896.166)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_01" type="Sprite2D" parent="."]
+z_index = -2391
+scale = Vector2(1.122, 1.122)
+centered = false
+position = Vector2(-1877.09, -3024.008)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_02" type="Sprite2D" parent="."]
+z_index = -2358
+scale = Vector2(0.93, 0.93)
+centered = false
+position = Vector2(-2470.75, -2882.32)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_01" type="Sprite2D" parent="."]
+z_index = -2226
+scale = Vector2(1.129, 1.129)
+centered = false
+position = Vector2(-1770.84, -2761.646)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_01" type="Sprite2D" parent="."]
+z_index = -2140
+scale = Vector2(0.967, 0.967)
+centered = false
+position = Vector2(1797.905, -2665.948)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_02" type="Sprite2D" parent="."]
+z_index = -2192
+scale = Vector2(0.991, 0.991)
+centered = false
+position = Vector2(-1034.76, -2662.134)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_02" type="Sprite2D" parent="."]
+z_index = -2308
+scale = Vector2(1.148, 1.148)
+centered = false
+position = Vector2(306.42, -2932.312)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_03" type="Sprite2D" parent="."]
+z_index = -2384
+scale = Vector2(0.965, 0.965)
+centered = false
+position = Vector2(-941.475, -2928.56)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_03" type="Sprite2D" parent="."]
+z_index = -2464
+scale = Vector2(1.047, 1.047)
+centered = false
+position = Vector2(1304.305, -3034.068)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_04" type="Sprite2D" parent="."]
+z_index = -2191
+scale = Vector2(0.97, 0.97)
+centered = false
+position = Vector2(2112.85, -2738.48)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_02" type="Sprite2D" parent="."]
+z_index = -2543
+scale = Vector2(1.144, 1.144)
+centered = false
+position = Vector2(1863.92, -3039.196)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_03" type="Sprite2D" parent="."]
+z_index = -2338
+scale = Vector2(0.949, 0.949)
+centered = false
+position = Vector2(651.16, -2788.326)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_03" type="Sprite2D" parent="."]
+z_index = -2329
+scale = Vector2(1.072, 1.072)
+centered = false
+position = Vector2(-2069.04, -2794.248)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_04" type="Sprite2D" parent="."]
+z_index = -2232
+scale = Vector2(1.139, 1.139)
+centered = false
+position = Vector2(-1513.155, -2725.926)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_04" type="Sprite2D" parent="."]
+z_index = -2262
+scale = Vector2(1.167, 1.167)
+centered = false
+position = Vector2(-2198.42, -2814.858)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_05" type="Sprite2D" parent="."]
+z_index = -2114
+scale = Vector2(0.869, 0.869)
+centered = false
+position = Vector2(-2055.705, -2491.346)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_05" type="Sprite2D" parent="."]
+z_index = -2393
+scale = Vector2(1.169, 1.169)
+centered = false
+position = Vector2(241.445, -3052.216)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_06" type="Sprite2D" parent="."]
+z_index = -2320
+scale = Vector2(1.239, 1.239)
+centered = false
+position = Vector2(801.645, -2857.426)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_07" type="Sprite2D" parent="."]
+z_index = -2190
+scale = Vector2(1.182, 1.182)
+centered = false
+position = Vector2(-888.09, -2702.588)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_08" type="Sprite2D" parent="."]
+z_index = 2593
+scale = Vector2(1.057, 1.057)
+centered = false
+position = Vector2(1312.935, 2134.062)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_05" type="Sprite2D" parent="."]
+z_index = 2533
+scale = Vector2(1.172, 1.172)
+centered = false
+position = Vector2(478.58, 1977.872)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_04" type="Sprite2D" parent="."]
+z_index = 2433
+scale = Vector2(0.903, 0.903)
+centered = false
+position = Vector2(-331.655, 1941.468)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_05" type="Sprite2D" parent="."]
+z_index = 2122
+scale = Vector2(1.215, 1.215)
+centered = false
+position = Vector2(1528.325, 1461.44)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_06" type="Sprite2D" parent="."]
+z_index = 2338
+scale = Vector2(0.941, 0.941)
+centered = false
+position = Vector2(-2330.76, 1891.866)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_02" type="Sprite2D" parent="."]
+z_index = 2179
+scale = Vector2(0.9, 0.9)
+centered = false
+position = Vector2(-823.6, 1626.8)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_06" type="Sprite2D" parent="."]
+z_index = 2547
+scale = Vector2(1.1, 1.1)
+centered = false
+position = Vector2(-420.3, 1927)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_07" type="Sprite2D" parent="."]
+z_index = 2231
+scale = Vector2(1.237, 1.237)
+centered = false
+position = Vector2(2131.485, 1533.232)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_06" type="Sprite2D" parent="."]
+z_index = 2201
+scale = Vector2(1.128, 1.128)
+centered = false
+position = Vector2(1437.62, 1587.568)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_07" type="Sprite2D" parent="."]
+z_index = 2145
+scale = Vector2(0.89, 0.89)
+centered = false
+position = Vector2(-1894.4, 1723.34)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_07" type="Sprite2D" parent="."]
+z_index = 2123
+scale = Vector2(1.031, 1.031)
+centered = false
+position = Vector2(1375.165, 1561.836)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_08" type="Sprite2D" parent="."]
+z_index = 2208
+scale = Vector2(1.077, 1.077)
+centered = false
+position = Vector2(-1296.745, 1622.112)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_03" type="Sprite2D" parent="."]
+z_index = 2539
+scale = Vector2(1.082, 1.082)
+centered = false
+position = Vector2(-1727.33, 1874.852)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_08" type="Sprite2D" parent="."]
+z_index = 2529
+scale = Vector2(0.899, 0.899)
+centered = false
+position = Vector2(-644.205, 2021.864)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_09" type="Sprite2D" parent="."]
+z_index = 2552
+scale = Vector2(0.963, 0.963)
+centered = false
+position = Vector2(1378.065, 2134.458)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_10" type="Sprite2D" parent="."]
+z_index = 2140
+scale = Vector2(0.98, 0.98)
+centered = false
+position = Vector2(845.1, 1714.18)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_09" type="Sprite2D" parent="."]
+z_index = 2542
+scale = Vector2(0.932, 0.932)
+centered = false
+position = Vector2(355.36, 2016.252)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_04" type="Sprite2D" parent="."]
+z_index = 2119
+scale = Vector2(1.216, 1.216)
+centered = false
+position = Vector2(999.66, 1372.176)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_09" type="Sprite2D" parent="."]
+z_index = 2567
+scale = Vector2(1.078, 1.078)
+centered = false
+position = Vector2(-2419.13, 1980.868)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_11" type="Sprite2D" parent="."]
+z_index = 2575
+scale = Vector2(0.986, 0.986)
+centered = false
+position = Vector2(1663.43, 2146.876)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_05" type="Sprite2D" parent="."]
+z_index = 2218
+scale = Vector2(0.946, 0.946)
+centered = false
+position = Vector2(2152.81, 1636.956)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_08" type="Sprite2D" parent="."]
+z_index = 74
+scale = Vector2(1.235, 1.235)
+centered = false
+position = Vector2(-2358.6, -511.29)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_10" type="Sprite2D" parent="."]
+z_index = -1164
+scale = Vector2(0.968, 0.968)
+centered = false
+position = Vector2(-2676.86, -1710.252)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_06" type="Sprite2D" parent="."]
+z_index = -1331
+scale = Vector2(1.184, 1.184)
+centered = false
+position = Vector2(-2392.16, -2058.376)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_11" type="Sprite2D" parent="."]
+z_index = -1483
+scale = Vector2(0.984, 0.984)
+centered = false
+position = Vector2(-2511.38, -2038.376)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_10" type="Sprite2D" parent="."]
+z_index = 631
+scale = Vector2(0.956, 0.956)
+centered = false
+position = Vector2(-2771.56, 111.136)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_07" type="Sprite2D" parent="."]
+z_index = -2038
+scale = Vector2(1.232, 1.232)
+centered = false
+position = Vector2(-2677.18, -2794.048)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_12" type="Sprite2D" parent="."]
+z_index = -420
+scale = Vector2(1.121, 1.121)
+centered = false
+position = Vector2(-2339.195, -1052.644)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_08" type="Sprite2D" parent="."]
+z_index = 317
+scale = Vector2(1.124, 1.124)
+centered = false
+position = Vector2(-2610.86, -372.736)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_09" type="Sprite2D" parent="."]
+z_index = -1892
+scale = Vector2(0.918, 0.918)
+centered = false
+position = Vector2(-2689.58, -2327.632)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_12" type="Sprite2D" parent="."]
+z_index = -989
+scale = Vector2(0.94, 0.94)
+centered = false
+position = Vector2(-2397, -1397.26)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_13" type="Sprite2D" parent="."]
+z_index = 10
+scale = Vector2(0.953, 0.953)
+centered = false
+position = Vector2(-2460.885, -403.302)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_09" type="Sprite2D" parent="."]
+z_index = 326
+scale = Vector2(1.123, 1.123)
+centered = false
+position = Vector2(-2671.445, -363.822)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_10" type="Sprite2D" parent="."]
+z_index = -2003
+scale = Vector2(0.958, 0.958)
+centered = false
+position = Vector2(-2274.38, -2456.992)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_11" type="Sprite2D" parent="."]
+z_index = -215
+scale = Vector2(0.983, 0.983)
+centered = false
+position = Vector2(-2448.08, -680.942)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_13" type="Sprite2D" parent="."]
+z_index = 1493
+scale = Vector2(0.929, 0.929)
+centered = false
+position = Vector2(-2535.155, 968.944)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_14" type="Sprite2D" parent="."]
+z_index = 717
+scale = Vector2(1.081, 1.081)
+centered = false
+position = Vector2(-2762.195, 107.216)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_15" type="Sprite2D" parent="."]
+z_index = 1432
+scale = Vector2(0.869, 0.869)
+centered = false
+position = Vector2(-2499.655, 941.484)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_16" type="Sprite2D" parent="."]
+z_index = 1973
+scale = Vector2(0.906, 0.906)
+centered = false
+position = Vector2(-2685.67, 1461.816)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_17" type="Sprite2D" parent="."]
+z_index = -1534
+scale = Vector2(1.127, 1.127)
+centered = false
+position = Vector2(-2784.665, -2169.228)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_11" type="Sprite2D" parent="."]
+z_index = -1338
+scale = Vector2(1.067, 1.067)
+centered = false
+position = Vector2(-2731.395, -1918.348)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_10" type="Sprite2D" parent="."]
+z_index = -1720
+scale = Vector2(1.213, 1.213)
+centered = false
+position = Vector2(-2710.395, -2464.682)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_12" type="Sprite2D" parent="."]
+z_index = 1549
+scale = Vector2(1.069, 1.069)
+centered = false
+position = Vector2(1990.16, 1042.194)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_18" type="Sprite2D" parent="."]
+z_index = -1141
+scale = Vector2(1.079, 1.079)
+centered = false
+position = Vector2(2007.595, -1749.256)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_19" type="Sprite2D" parent="."]
+z_index = 599
+scale = Vector2(1.065, 1.065)
+centered = false
+position = Vector2(2096.025, -1.76)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_13" type="Sprite2D" parent="."]
+z_index = -1047
+scale = Vector2(1.232, 1.232)
+centered = false
+position = Vector2(2359.48, -1631.368)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_12" type="Sprite2D" parent="."]
+z_index = -584
+scale = Vector2(1.002, 1.002)
+centered = false
+position = Vector2(1999.43, -1129.588)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_13" type="Sprite2D" parent="."]
+z_index = -1286
+scale = Vector2(1.032, 1.032)
+centered = false
+position = Vector2(2206.38, -1847.408)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_14" type="Sprite2D" parent="."]
+z_index = 332
+scale = Vector2(0.983, 0.983)
+centered = false
+position = Vector2(2113.62, -133.742)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_14" type="Sprite2D" parent="."]
+z_index = -209
+scale = Vector2(1.036, 1.036)
+centered = false
+position = Vector2(2184.54, -772.984)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_15" type="Sprite2D" parent="."]
+z_index = -316
+scale = Vector2(1.075, 1.075)
+centered = false
+position = Vector2(2207.225, -900.6)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_20" type="Sprite2D" parent="."]
+z_index = -645
+scale = Vector2(0.996, 0.996)
+centered = false
+position = Vector2(2141.48, -1206.344)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_21" type="Sprite2D" parent="."]
+z_index = -313
+scale = Vector2(0.951, 0.951)
+centered = false
+position = Vector2(2408.255, -849.164)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_11" type="Sprite2D" parent="."]
+z_index = 1629
+scale = Vector2(0.91, 0.91)
+centered = false
+position = Vector2(2215.95, 1070.16)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_14" type="Sprite2D" parent="."]
+z_index = 1504
+scale = Vector2(0.983, 0.983)
+centered = false
+position = Vector2(2204.165, 1077.278)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_22" type="Sprite2D" parent="."]
+z_index = 1029
+scale = Vector2(1.128, 1.128)
+centered = false
+position = Vector2(2112.64, 392.608)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_12" type="Sprite2D" parent="."]
+z_index = 1428
+scale = Vector2(1.221, 1.221)
+centered = false
+position = Vector2(2334.985, 678.706)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_23" type="Sprite2D" parent="."]
+z_index = 1722
+scale = Vector2(1.058, 1.058)
+centered = false
+position = Vector2(2103.99, 1124.888)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_24" type="Sprite2D" parent="."]
+z_index = 1271
+scale = Vector2(0.999, 0.999)
+centered = false
+position = Vector2(2391.695, 707.864)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_15" type="Sprite2D" parent="."]
+z_index = -551
+scale = Vector2(1.055, 1.055)
+centered = false
+position = Vector2(2376.3, -1050.97)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_13" type="Sprite2D" parent="."]
+z_index = -246
+scale = Vector2(1.212, 1.212)
+centered = false
+position = Vector2(2227.12, -990.068)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_25" type="Sprite2D" parent="."]
+z_index = 941
+scale = Vector2(1.118, 1.118)
+centered = false
+position = Vector2(1949.59, 310.748)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_26" type="Sprite2D" parent="."]
+z_index = 149
+scale = Vector2(1.24, 1.24)
+centered = false
+position = Vector2(1883, -550.56)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeAncient_14" type="Sprite2D" parent="."]
+z_index = -2205
+scale = Vector2(1.186, 1.186)
+centered = false
+position = Vector2(-2732.59, -2933.204)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("78_tree_ancient")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_27" type="Sprite2D" parent="."]
+z_index = -2380
+scale = Vector2(1.022, 1.022)
+centered = false
+position = Vector2(-2723.99, -2956.208)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_16" type="Sprite2D" parent="."]
+z_index = -2101
+scale = Vector2(1.094, 1.094)
+centered = false
+position = Vector2(-2729.79, -2695.736)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_16" type="Sprite2D" parent="."]
+z_index = 2321
+scale = Vector2(1.04, 1.04)
+centered = false
+position = Vector2(-2381.7, 1828.14)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeD_15" type="Sprite2D" parent="."]
+z_index = 2171
+scale = Vector2(1.135, 1.135)
+centered = false
+position = Vector2(-2714.175, 1678.71)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("77_tree_d")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeA_17" type="Sprite2D" parent="."]
+z_index = 2107
+scale = Vector2(1.189, 1.189)
+centered = false
+position = Vector2(-2715.265, 1460.184)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("81_tree_a")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_28" type="Sprite2D" parent="."]
+z_index = -2185
+scale = Vector2(1.049, 1.049)
+centered = false
+position = Vector2(2121.345, -2776.236)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_29" type="Sprite2D" parent="."]
+z_index = -2169
+scale = Vector2(1.013, 1.013)
+centered = false
+position = Vector2(2099.865, -2740.432)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_30" type="Sprite2D" parent="."]
+z_index = -2218
+scale = Vector2(1.171, 1.171)
+centered = false
+position = Vector2(2013.955, -2878.044)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_17" type="Sprite2D" parent="."]
+z_index = 2127
+scale = Vector2(0.995, 0.995)
+centered = false
+position = Vector2(2287.2, 1655.37)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeB_31" type="Sprite2D" parent="."]
+z_index = 2144
+scale = Vector2(1.123, 1.123)
+centered = false
+position = Vector2(2354.215, 1511.128)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("79_tree_b")
+visibility_layer = 2
+
+[node name="EdgeTree_TreeC_18" type="Sprite2D" parent="."]
+z_index = 2245
+scale = Vector2(0.956, 0.956)
+centered = false
+position = Vector2(2417.34, 1791.956)
+modulate = Color(0.84, 0.88, 0.84, 1)
+texture = ExtResource("80_tree_c")
+visibility_layer = 2

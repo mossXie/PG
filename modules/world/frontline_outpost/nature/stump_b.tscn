@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/stump_b.png" id="1_stump_b"]
+
+
+
+[sub_resource type="CircleShape2D" id="Shape_1"]
+radius = 40.8
+
+
+
+[node name="StumpB" type="StaticBody2D"]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_stump_b")
+centered = false
+position = Vector2(-85, -125)
+visibility_layer = 2
+modulate = Color(0.9, 0.92, 0.88, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22.44)
+shape = SubResource("Shape_1")

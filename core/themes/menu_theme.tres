@@ -1,10 +1,13 @@
-[gd_resource type="Theme" load_steps=3 format=3]
+[gd_resource type="Theme" load_steps=4 format=3]
 
 [ext_resource type="FontVariation" path="res://core/fonts/ButtonFont.tres" id="1_bold"]
+[ext_resource type="FontVariation" path="res://core/fonts/PixelFont.tres" id="2_pixel"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_empty"]
 
 [resource]
+default_font = ExtResource("2_pixel")
+default_font_size = 16
 Button/colors/font_color = Color(0.82, 0.78, 0.7, 1)
 Button/colors/font_hover_color = Color(0.95, 0.85, 0.65, 1)
 Button/colors/font_pressed_color = Color(0.7, 0.65, 0.55, 1)

@@ -1,0 +1,37 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://modules/world/target_range/target_range.gd" id="1_range"]
+[ext_resource type="Script" path="res://modules/world/target_range/target_range_map.gd" id="2_map"]
+[ext_resource type="PackedScene" path="res://modules/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://modules/vision_filter/static_env_capture.gd" id="4_static"]
+[ext_resource type="PackedScene" path="res://modules/vision_filter/vision_filter.tscn" id="5_vision"]
+[ext_resource type="PackedScene" path="res://modules/film_grain/film_grain.tscn" id="6_grain"]
+[ext_resource type="PackedScene" path="res://modules/hud/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://modules/time_control/time_control.tscn" id="8_time"]
+[ext_resource type="PackedScene" path="res://modules/pause_menu/pause_menu.tscn" id="9_pause"]
+
+[node name="TargetRange" type="Node2D"]
+script = ExtResource("1_range")
+
+[node name="RangeMap" type="Node2D" parent="."]
+visibility_layer = 2
+script = ExtResource("2_map")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(900, 1200)
+
+[node name="StaticEnvCapture" type="Node" parent="."]
+script = ExtResource("4_static")
+
+[node name="VisionFilter" parent="." instance=ExtResource("5_vision")]
+
+[node name="FilmGrain" parent="." instance=ExtResource("6_grain")]
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="TimeControl" parent="." instance=ExtResource("8_time")]
+layer = 20
+
+[node name="PauseMenu" parent="." instance=ExtResource("9_pause")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]

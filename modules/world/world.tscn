@@ -1,141 +1,70 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="PackedScene" path="res://modules/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://modules/pause_menu/pause_menu.tscn" id="2_pause"]
 [ext_resource type="Script" path="res://modules/world/world.gd" id="3_world"]
-[ext_resource type="Script" path="res://modules/world/debug_reference.gd" id="4_debug"]
-[ext_resource type="Script" path="res://modules/world/building_fade.gd" id="5_fade"]
-[ext_resource type="Script" path="res://modules/world/sun_system.gd" id="6_sun"]
-[ext_resource type="PackedScene" path="res://modules/time_control/time_control.tscn" id="7_time"]
-[ext_resource type="Shader" path="res://modules/world/sun_shadow.gdshader" id="8_sdf"]
+[ext_resource type="Script" path="res://modules/world/building_fade.gd" id="4_fade"]
+[ext_resource type="Script" path="res://modules/world/sun_system.gd" id="5_sun"]
+[ext_resource type="PackedScene" path="res://modules/time_control/time_control.tscn" id="6_time"]
+[ext_resource type="Shader" path="res://modules/world/sun_shadow.gdshader" id="7_sdf"]
+[ext_resource type="PackedScene" path="res://modules/vision_filter/vision_filter.tscn" id="8_filter"]
+[ext_resource type="Script" path="res://modules/vision_filter/static_env_capture.gd" id="9_static"]
+[ext_resource type="PackedScene" path="res://modules/world/frontline_outpost/frontline_outpost.tscn" id="10_map"]
+[ext_resource type="PackedScene" path="res://modules/film_grain/film_grain.tscn" id="11_grain"]
+[ext_resource type="PackedScene" path="res://modules/hud/hud.tscn" id="12_hud"]
+[ext_resource type="Script" path="res://modules/interaction/interaction_manager.gd" id="13_interaction"]
+[ext_resource type="Script" path="res://modules/interaction/pickup_spawner.gd" id="14_pickups"]
+[ext_resource type="Script" path="res://modules/interaction/water_source.gd" id="15_water"]
 
 [sub_resource type="RectangleShape2D" id="ShapeH"]
-size = Vector2(2400, 20)
+size = Vector2(4200, 20)
 
 [sub_resource type="RectangleShape2D" id="ShapeV"]
-size = Vector2(20, 2400)
-
-[sub_resource type="RectangleShape2D" id="CoverA"]
-size = Vector2(200, 40)
-
-[sub_resource type="RectangleShape2D" id="CoverB"]
-size = Vector2(60, 200)
-
-[sub_resource type="RectangleShape2D" id="CoverC"]
-size = Vector2(160, 160)
-
-[sub_resource type="RectangleShape2D" id="CoverD"]
-size = Vector2(120, 50)
-
-[sub_resource type="OccluderPolygon2D" id="OccA"]
-polygon = PackedVector2Array(-100, -20, 100, -20, 100, 20, -100, 20)
-
-[sub_resource type="OccluderPolygon2D" id="OccB"]
-polygon = PackedVector2Array(-30, -100, 30, -100, 30, 100, -30, 100)
-
-[sub_resource type="OccluderPolygon2D" id="OccC"]
-polygon = PackedVector2Array(-80, -80, 80, -80, 80, 80, -80, 80)
-
-[sub_resource type="OccluderPolygon2D" id="OccD"]
-polygon = PackedVector2Array(-60, -25, 60, -25, 60, 25, -60, 25)
+size = Vector2(20, 4200)
 
 [sub_resource type="ShaderMaterial" id="SunShadowMat"]
-shader = ExtResource("8_sdf")
+shader = ExtResource("7_sdf")
 shader_parameter/light_dir = Vector2(-1, 0)
 shader_parameter/shadow_length = 320.0
 shader_parameter/strength = 1.0
 
 [node name="World" type="Node2D"]
+visibility_layer = 2
 script = ExtResource("3_world")
 
-[node name="Ground" type="Polygon2D" parent="."]
-color = Color(0.45, 0.40, 0.32, 1)
-polygon = PackedVector2Array(-1200, -1200, 1200, -1200, 1200, 1200, -1200, 1200)
-
-[node name="DebugReference" type="Node2D" parent="."]
-script = ExtResource("4_debug")
-
-[node name="CanvasModulate" type="CanvasModulate" parent="."]
-
 [node name="WallTop" type="StaticBody2D" parent="."]
-position = Vector2(0, -1210)
+position = Vector2(0, -2068)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop"]
 shape = SubResource("ShapeH")
 
 [node name="WallBottom" type="StaticBody2D" parent="."]
-position = Vector2(0, 1210)
+position = Vector2(0, 2068)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom"]
 shape = SubResource("ShapeH")
 
 [node name="WallLeft" type="StaticBody2D" parent="."]
-position = Vector2(-1210, 0)
+position = Vector2(-2068, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
 shape = SubResource("ShapeV")
 
 [node name="WallRight" type="StaticBody2D" parent="."]
-position = Vector2(1210, 0)
+position = Vector2(2068, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
 shape = SubResource("ShapeV")
 
-[node name="CoverA" type="StaticBody2D" parent="." groups=["fade_building"]]
-position = Vector2(300, -200)
-
-[node name="Visual" type="Polygon2D" parent="CoverA"]
-color = Color(0.58, 0.46, 0.32, 1)
-polygon = PackedVector2Array(-100, -20, 100, -20, 100, 20, -100, 20)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CoverA"]
-shape = SubResource("CoverA")
-
-[node name="LightOccluder2D" type="LightOccluder2D" parent="CoverA"]
-occluder = SubResource("OccA")
-
-[node name="CoverB" type="StaticBody2D" parent="." groups=["fade_building"]]
-position = Vector2(-350, 250)
-
-[node name="Visual" type="Polygon2D" parent="CoverB"]
-color = Color(0.55, 0.55, 0.6, 1)
-polygon = PackedVector2Array(-30, -100, 30, -100, 30, 100, -30, 100)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CoverB"]
-shape = SubResource("CoverB")
-
-[node name="LightOccluder2D" type="LightOccluder2D" parent="CoverB"]
-occluder = SubResource("OccB")
-
-[node name="CoverC" type="StaticBody2D" parent="." groups=["fade_building"]]
-position = Vector2(500, 350)
-
-[node name="Visual" type="Polygon2D" parent="CoverC"]
-color = Color(0.6, 0.5, 0.34, 1)
-polygon = PackedVector2Array(-80, -80, 80, -80, 80, 80, -80, 80)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CoverC"]
-shape = SubResource("CoverC")
-
-[node name="LightOccluder2D" type="LightOccluder2D" parent="CoverC"]
-occluder = SubResource("OccC")
-
-[node name="CoverD" type="StaticBody2D" parent="." groups=["fade_building"]]
-position = Vector2(-200, -450)
-
-[node name="Visual" type="Polygon2D" parent="CoverD"]
-color = Color(0.56, 0.5, 0.36, 1)
-polygon = PackedVector2Array(-60, -25, 60, -25, 60, 25, -60, 25)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CoverD"]
-shape = SubResource("CoverD")
-
-[node name="LightOccluder2D" type="LightOccluder2D" parent="CoverD"]
-occluder = SubResource("OccD")
+[node name="FrontlineOutpost" parent="." instance=ExtResource("10_map")]
 
 [node name="SunShadow" type="Polygon2D" parent="."]
+z_index = -3500
+visibility_layer = 1
 material = SubResource("SunShadowMat")
-polygon = PackedVector2Array(-1200, -1200, 1200, -1200, 1200, 1200, -1200, 1200)
+polygon = PackedVector2Array(-4200, -4200, 4200, -4200, 4200, 4200, -4200, 4200)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
 
 [node name="DebugLayer" type="CanvasLayer" parent="."]
 
@@ -146,17 +75,37 @@ theme_override_font_sizes/font_size = 18
 text = "调试"
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(0, 0)
+position = Vector2(96, 300)
+
+[node name="InteractionManager" type="Node" parent="."]
+script = ExtResource("13_interaction")
+
+[node name="WaterSource" type="Node2D" parent="."]
+position = Vector2(360, 1006)
+script = ExtResource("15_water")
+
+[node name="PickupSpawner" type="Node" parent="."]
+script = ExtResource("14_pickups")
 
 [node name="BuildingFade" type="Node" parent="."]
-script = ExtResource("5_fade")
+script = ExtResource("4_fade")
 
 [node name="SunSystem" type="Node2D" parent="."]
-script = ExtResource("6_sun")
+script = ExtResource("5_sun")
 
 [node name="SunLight" type="DirectionalLight2D" parent="SunSystem"]
 shadow_enabled = false
 
-[node name="TimeControl" parent="." instance=ExtResource("7_time")]
+[node name="StaticEnvCapture" type="Node" parent="."]
+script = ExtResource("9_static")
+
+[node name="VisionFilter" parent="." instance=ExtResource("8_filter")]
+
+[node name="FilmGrain" parent="." instance=ExtResource("11_grain")]
+
+[node name="HUD" parent="." instance=ExtResource("12_hud")]
+
+[node name="TimeControl" parent="." instance=ExtResource("6_time")]
+layer = 20
 
 [node name="PauseMenu" parent="." instance=ExtResource("2_pause")]

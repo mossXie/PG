@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/buildings/supply_shed.png" id="1_supply_shed"]
+
+
+
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(396, 110)
+
+
+
+[node name="SupplyShed" type="StaticBody2D" groups=["fade_building"]]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_supply_shed")
+centered = false
+position = Vector2(-283, -474)
+visibility_layer = 2
+modulate = Color(0.94, 0.95, 0.92, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -55)
+shape = SubResource("Shape_1")

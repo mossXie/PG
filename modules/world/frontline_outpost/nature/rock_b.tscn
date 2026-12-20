@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/rock_b.png" id="1_rock_b"]
+
+
+
+[sub_resource type="CircleShape2D" id="Shape_1"]
+radius = 47.5
+
+[sub_resource type="OccluderPolygon2D" id="Occ_2"]
+polygon = PackedVector2Array(0, -33.6, 21.888, -24.32, 26.144, -12.16, 9.728, -1.6, -9.728, -1.6, -26.144, -12.16, -21.888, -24.32)
+
+
+
+[node name="RockB" type="StaticBody2D"]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_rock_b")
+centered = false
+position = Vector2(-95, -144)
+visibility_layer = 2
+modulate = Color(0.98, 0.98, 0.95, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26.125)
+shape = SubResource("Shape_1")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("Occ_2")
+visibility_layer = 2

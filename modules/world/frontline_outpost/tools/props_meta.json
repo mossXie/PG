@@ -1,0 +1,327 @@
+{
+  "signpost": {
+    "name": "signpost",
+    "w": 170,
+    "h": 280,
+    "anchor_y": 268,
+    "coll_r": 11.0,
+    "category": "camp"
+  },
+  "grave_cross_a": {
+    "name": "grave_cross_a",
+    "w": 110,
+    "h": 160,
+    "anchor_y": 150,
+    "coll_r": 22.0,
+    "category": "camp"
+  },
+  "grave_cross_b": {
+    "name": "grave_cross_b",
+    "w": 100,
+    "h": 150,
+    "anchor_y": 140,
+    "coll_r": 20.0,
+    "category": "camp"
+  },
+  "grave_stone_a": {
+    "name": "grave_stone_a",
+    "w": 112,
+    "h": 160,
+    "anchor_y": 150,
+    "coll_r": 22.4,
+    "category": "camp"
+  },
+  "grave_stone_b": {
+    "name": "grave_stone_b",
+    "w": 100,
+    "h": 146,
+    "anchor_y": 136,
+    "coll_r": 20.0,
+    "category": "camp"
+  },
+  "grave_mound": {
+    "name": "grave_mound",
+    "w": 150,
+    "h": 78,
+    "anchor_y": 70,
+    "coll_r": 0.0,
+    "category": "camp"
+  },
+  "cannonballs": {
+    "name": "cannonballs",
+    "w": 130,
+    "h": 110,
+    "anchor_y": 100,
+    "coll_r": 28.0,
+    "category": "camp"
+  },
+  "woodpile": {
+    "name": "woodpile",
+    "w": 190,
+    "h": 140,
+    "anchor_y": 130,
+    "coll_rect": [
+      129.2,
+      42.0
+    ],
+    "category": "camp"
+  },
+  "sandbag_wall_a": {
+    "name": "sandbag_wall_a",
+    "w": 320,
+    "h": 152,
+    "anchor_y": 140,
+    "coll_rect": [
+      249.6,
+      35.0
+    ],
+    "category": "fort"
+  },
+  "sandbag_wall_b": {
+    "name": "sandbag_wall_b",
+    "w": 270,
+    "h": 148,
+    "anchor_y": 136,
+    "coll_rect": [
+      210.6,
+      34.0
+    ],
+    "category": "fort"
+  },
+  "cheval_de_frise": {
+    "name": "cheval_de_frise",
+    "w": 300,
+    "h": 200,
+    "anchor_y": 188,
+    "coll_rect": [
+      216.0,
+      44.0
+    ],
+    "category": "fort"
+  },
+  "fence_a": {
+    "name": "fence_a",
+    "w": 320,
+    "h": 168,
+    "anchor_y": 156,
+    "coll_rect": [
+      262.4,
+      21.8
+    ],
+    "category": "fort"
+  },
+  "fence_broken": {
+    "name": "fence_broken",
+    "w": 320,
+    "h": 168,
+    "anchor_y": 156,
+    "coll_rect": [
+      262.4,
+      21.8
+    ],
+    "category": "fort"
+  },
+  "cannon": {
+    "name": "cannon",
+    "w": 370,
+    "h": 246,
+    "anchor_y": 232,
+    "coll_rect": [
+      214.6,
+      59.0
+    ],
+    "category": "camp"
+  },
+  "supply_cart": {
+    "name": "supply_cart",
+    "w": 420,
+    "h": 300,
+    "anchor_y": 286,
+    "coll_rect": [
+      252.0,
+      90.0
+    ],
+    "category": "camp"
+  },
+  "crate_a": {
+    "name": "crate_a",
+    "w": 132,
+    "h": 132,
+    "anchor_y": 118,
+    "coll_rect": [
+      76.6,
+      37.0
+    ],
+    "category": "camp"
+  },
+  "crate_b": {
+    "name": "crate_b",
+    "w": 126,
+    "h": 128,
+    "anchor_y": 114,
+    "coll_rect": [
+      73.1,
+      35.8
+    ],
+    "category": "camp"
+  },
+  "crate_stack": {
+    "name": "crate_stack",
+    "w": 226,
+    "h": 224,
+    "anchor_y": 210,
+    "coll_rect": [
+      131.1,
+      62.7
+    ],
+    "category": "camp"
+  },
+  "barrel_a": {
+    "name": "barrel_a",
+    "w": 124,
+    "h": 172,
+    "anchor_y": 158,
+    "coll_r": 32.1,
+    "category": "camp"
+  },
+  "barrel_b": {
+    "name": "barrel_b",
+    "w": 112,
+    "h": 158,
+    "anchor_y": 144,
+    "coll_r": 29.0,
+    "category": "camp"
+  },
+  "sack_single": {
+    "name": "sack_single",
+    "w": 126,
+    "h": 112,
+    "anchor_y": 100,
+    "coll_rect": [
+      69.3,
+      26.9
+    ],
+    "category": "camp"
+  },
+  "sack_pile": {
+    "name": "sack_pile",
+    "w": 178,
+    "h": 140,
+    "anchor_y": 128,
+    "coll_rect": [
+      110.4,
+      33.6
+    ],
+    "category": "camp"
+  },
+  "tent_a": {
+    "name": "tent_a",
+    "w": 350,
+    "h": 286,
+    "anchor_y": 270,
+    "coll_rect": [
+      196.0,
+      62.9
+    ],
+    "category": "camp"
+  },
+  "tent_b": {
+    "name": "tent_b",
+    "w": 304,
+    "h": 254,
+    "anchor_y": 238,
+    "coll_rect": [
+      170.2,
+      55.9
+    ],
+    "category": "camp"
+  },
+  "campfire": {
+    "name": "campfire",
+    "w": 182,
+    "h": 132,
+    "anchor_y": 120,
+    "coll_r": 42.0,
+    "category": "camp",
+    "light": {
+      "x": 0.0,
+      "y": -30.0,
+      "energy": 1.0,
+      "scale": 1.65,
+      "color": [
+        1.0,
+        0.62,
+        0.3
+      ]
+    },
+    "fx": "campfire",
+    "fx_pos": [
+      0.0,
+      -28.0
+    ]
+  },
+  "brazier": {
+    "name": "brazier",
+    "w": 150,
+    "h": 196,
+    "anchor_y": 184,
+    "coll_r": 30.0,
+    "category": "camp",
+    "light": {
+      "x": 0.0,
+      "y": -119.4,
+      "energy": 0.95,
+      "scale": 1.45,
+      "color": [
+        1.0,
+        0.56,
+        0.26
+      ]
+    },
+    "fx": "brazier",
+    "fx_pos": [
+      0.0,
+      -121.4
+    ]
+  },
+  "lantern_post": {
+    "name": "lantern_post",
+    "w": 126,
+    "h": 276,
+    "anchor_y": 264,
+    "coll_r": 15.0,
+    "category": "camp",
+    "light": {
+      "x": 19.0,
+      "y": -156,
+      "energy": 0.78,
+      "scale": 1.42,
+      "color": [
+        1.0,
+        0.72,
+        0.4
+      ]
+    },
+    "fx": null,
+    "lantern_pos": [
+      19.0,
+      -156
+    ]
+  },
+  "flag_french": {
+    "name": "flag_french",
+    "w": 190,
+    "h": 470,
+    "anchor_y": 456,
+    "coll_r": 12.0,
+    "category": "camp"
+  },
+  "well": {
+    "name": "well",
+    "w": 250,
+    "h": 330,
+    "anchor_y": 316,
+    "coll_r": 64.5,
+    "category": "camp"
+  }
+}

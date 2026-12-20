@@ -6,29 +6,30 @@ extends Node2D
 
 const SUNRISE := 7.0
 const SUNSET := 18.0
-const SUN_MAX_ENERGY := 1.1
+const SUN_MAX_ENERGY := 0.5
 # 光方向：早晨光朝西（左, PI），傍晚光朝东（右, 0），随时间平滑转 180°
 const LIGHT_ANGLE_MORNING := PI
 const LIGHT_ANGLE_EVENING := 0.0
 # 色温：晨昏暖橙、正午近白
-const COLOR_WARM := Color(1.0, 0.58, 0.32)
-const COLOR_NOON := Color(1.0, 0.97, 0.9)
+const COLOR_WARM := Color(0.96, 0.62, 0.38)
+const COLOR_NOON := Color(0.93, 0.94, 0.87)
 # 环境：夜晚冷蓝黑、白天白
 const COLOR_NIGHT_ENV := Color(0.05, 0.06, 0.09)
 # SDF 软阴影：最大强度封顶（保留环境光、不纯黑），长度随太阳高度
-const SHADOW_MAX_STRENGTH := 0.55
-const SHADOW_LEN_LONG := 300.0
-const SHADOW_LEN_SHORT := 120.0
+# 新地图植被/道具更密，收短且减淡阴影，避免大片硬边黑块盖住地表材质
+const SHADOW_MAX_STRENGTH := 0.34
+const SHADOW_LEN_LONG := 230.0
+const SHADOW_LEN_SHORT := 80.0
 
 @onready var sun_light: DirectionalLight2D = $SunLight
 @onready var canvas_modulate: CanvasModulate = get_node("../CanvasModulate")
 @onready var shadow_material: ShaderMaterial = get_node("../SunShadow").material
+var _flicker_time: float = 0.0
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var h: float = _hour_float()
-	var day_factor: float = _daylight_factor(h)
-	# 环境明暗：白天白、夜晚冷蓝黑
-	canvas_modulate.color = COLOR_NIGHT_ENV.lerp(Color.WHITE, day_factor)
+	# 环境明暗已交由视野后处理（vision_filter）统一控制，CanvasModulate 保持白色不压暗
+	canvas_modulate.color = Color.WHITE
 	# 太阳仅在日出至日落间出现
 	if h >= SUNRISE and h <= SUNSET:
 		var t: float = (h - SUNRISE) / (SUNSET - SUNRISE)
@@ -48,6 +49,38 @@ func _process(_delta: float) -> void:
 	else:
 		sun_light.energy = 0.0
 		shadow_material.set_shader_parameter("strength", 0.0)
+	_update_point_lights(delta)
+
+## 油灯/火把：白天被日光淹没，夜间恢复；并叠加火焰闪烁。
+func _update_point_lights(delta: float) -> void:
+	_flicker_time += delta
+	var lights: Array = []
+	_collect_point_lights(get_parent(), lights)
+	var darkness: float = 1.0 - _daylight_factor(_hour_float())
+	for light in lights:
+		if not light.has_meta("base_energy"):
+			light.set_meta("base_energy", light.energy)
+		if not light.has_meta("base_color"):
+			light.set_meta("base_color", light.color)
+		var base_energy: float = float(light.get_meta("base_energy"))
+		var base_color: Color = light.get_meta("base_color")
+		var phase: float = float(light.get_instance_id() % 1000) * 0.01
+		var flicker: float = (0.90 + 0.10 * sin(_flicker_time * 5.7 + phase)
+			+ 0.05 * sin(_flicker_time * 11.3 + phase * 1.7))
+		light.energy = base_energy * darkness * clamp(flicker, 0.0, 1.0)
+		var color_wave: float = 0.5 + 0.5 * sin(_flicker_time * 4.1 + phase * 1.7)
+		var warm_color := Color(base_color.r, base_color.g * 0.92, base_color.b * 0.80)
+		light.color = base_color.lerp(warm_color, 0.35 * color_wave)
+
+func _collect_point_lights(node: Node, out: Array) -> void:
+	var player: Node = get_parent().get_node_or_null("Player")
+	if node is PointLight2D:
+		var light := node as PointLight2D
+		if player != null and (light == player or player.is_ancestor_of(light)):
+			return
+		out.append(light)
+	for child in node.get_children():
+		_collect_point_lights(child, out)
 
 func _hour_float() -> float:
 	var day_seconds: float = fmod(TimeManager.elapsed_seconds, GameConstants.SECONDS_PER_GAME_DAY)

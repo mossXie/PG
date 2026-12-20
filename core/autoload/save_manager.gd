@@ -2,6 +2,8 @@ extends Node
 ## 存档管理单例：管理 10 个存档槽的创建、读取、删除、覆盖与元数据持久化。
 
 signal slots_changed
+## 自动存档写入完成后发出（HUD 用于显示“已自动存档”）
+signal autosaved
 
 const SLOT_COUNT := 10
 const SAVE_DIR := "user://saves/"
@@ -66,6 +68,9 @@ func load_meta(slot: int) -> Dictionary:
 ## 在指定槽创建新存档并写入初始元数据，返回是否成功
 func create_save(slot: int) -> bool:
 	_ensure_save_dir()
+	TimeManager.reset_to_initial()
+	BodyManager.reset_to_initial()
+	InventoryManager.reset_to_initial()
 	var cfg := ConfigFile.new()
 	var time_now := Time.get_datetime_string_from_system(false, true)
 	cfg.set_value("meta", "slot", slot)
@@ -73,6 +78,7 @@ func create_save(slot: int) -> bool:
 	cfg.set_value("meta", "saved_at", time_now)
 	cfg.set_value("meta", "ingame_day", 1)
 	# 预留 data 分区：以后玩家、世界、物品等系统数据写入此处
+	_write_game_data(cfg)
 	var err := cfg.save(_slot_path(slot))
 	if err == OK:
 		slots_changed.emit()
@@ -86,7 +92,28 @@ func delete_save(slot: int) -> bool:
 
 ## 读取存档，当前返回元数据；以后扩展为完整游戏数据
 func load_save(slot: int) -> Dictionary:
-	return load_meta(slot)
+	var meta := load_meta(slot)
+	var cfg := ConfigFile.new()
+	if cfg.load(_slot_path(slot)) == OK:
+		if cfg.has_section("data_time"):
+			var time_data := {}
+			for key in cfg.get_section_keys("data_time"):
+				time_data[key] = cfg.get_value("data_time", key)
+			TimeManager.from_dict(time_data)
+		if cfg.has_section("data_body"):
+			var body_data := {}
+			for key in cfg.get_section_keys("data_body"):
+				body_data[key] = cfg.get_value("data_body", key)
+			BodyManager.from_dict(body_data)
+		if cfg.has_section("data_inventory"):
+			var inventory_data := {}
+			for key in cfg.get_section_keys("data_inventory"):
+				inventory_data[key] = cfg.get_value("data_inventory", key)
+			InventoryManager.from_dict(inventory_data)
+		else:
+			# 旧存档没有背包数据：给出初始装备，避免空背包。
+			InventoryManager.reset_to_initial()
+	return meta
 
 ## 游戏内保存：把当前游戏写入指定槽（当前仅维护元数据，data 分区预留）
 func save_game_to_slot(slot: int) -> bool:
@@ -109,6 +136,7 @@ func save_game_to_slot(slot: int) -> bool:
 	cfg.set_value("meta", "saved_at", time_now)
 	cfg.set_value("meta", "ingame_day", ingame_day)
 	# 预留 data 分区：以后玩家、世界、物品等系统数据写入此处
+	_write_game_data(cfg)
 	var err := cfg.save(_slot_path(slot))
 	if err == OK:
 		slots_changed.emit()
@@ -121,10 +149,21 @@ func write_autosave() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("meta", "saved_at", Time.get_datetime_string_from_system(false, true))
 	cfg.set_value("meta", "is_autosave", true)
+	_write_game_data(cfg)
+	if cfg.save(AUTOSAVE_PATH) == OK:
+		autosaved.emit()
+
+## 写入当前时间与身体数据（手动存档与自动存档共用）
+func _write_game_data(cfg: ConfigFile) -> void:
 	var time_data := TimeManager.to_dict()
 	for key in time_data.keys():
 		cfg.set_value("data_time", key, time_data[key])
-	cfg.save(AUTOSAVE_PATH)
+	var body_data := BodyManager.to_dict()
+	for key in body_data.keys():
+		cfg.set_value("data_body", key, body_data[key])
+	var inventory_data := InventoryManager.to_dict()
+	for key in inventory_data.keys():
+		cfg.set_value("data_inventory", key, inventory_data[key])
 
 ## 睡眠唤醒时自动存档（入睡不存，醒来状态稳定再存）
 func _on_sleep_state_changed(is_sleeping: bool) -> void:

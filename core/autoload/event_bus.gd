@@ -8,3 +8,6 @@ signal day_changed(day: int)
 
 ## 睡眠状态变化：is_sleeping=true 入睡，false 醒来
 signal sleep_state_changed(is_sleeping: bool)
+
+## HUD 消息流：任意系统发出临时提示；kind 为 info / warning / danger / success
+signal hud_message(text: String, kind: String)

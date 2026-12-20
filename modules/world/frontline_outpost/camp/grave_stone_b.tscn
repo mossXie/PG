@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/camp/grave_stone_b.png" id="1_grave_stone_b"]
+
+
+
+[sub_resource type="CircleShape2D" id="Shape_1"]
+radius = 20
+
+
+
+[node name="GraveStoneB" type="StaticBody2D"]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_grave_stone_b")
+centered = false
+position = Vector2(-50, -136)
+visibility_layer = 2
+modulate = Color(0.93, 0.95, 0.92, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("Shape_1")

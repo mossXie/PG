@@ -12,6 +12,7 @@ const WORLD_SCENE := "res://modules/world/world.tscn"
 var pending_slot := -1
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	back_button.pressed.connect(_on_back)
 	overwrite_dialog.confirmed.connect(_on_overwrite_confirmed)
 	delete_dialog.confirmed.connect(_on_delete_confirmed)

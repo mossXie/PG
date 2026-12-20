@@ -34,6 +34,9 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		var hud := get_tree().get_first_node_in_group("hud")
+		if hud != null and hud.has_method("consume_escape") and hud.call("consume_escape"):
+			return
 		toggle_menu()
 
 func toggle_menu() -> void:
@@ -45,10 +48,12 @@ func toggle_menu() -> void:
 func open_menu() -> void:
 	visible = true
 	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func close_menu() -> void:
 	visible = false
-	get_tree().paused = false
+	# 若玩家把时间流速停在“暂停”，关闭暂停菜单后仍保持时间冻结
+	get_tree().paused = TimeManager.time_speed == TimeManager.TimeSpeed.PAUSED
 
 func _on_save() -> void:
 	_leave_to_save_ui(SaveManager.Mode.SAVE)
@@ -58,6 +63,7 @@ func _on_load() -> void:
 
 func _leave_to_save_ui(mode: int) -> void:
 	# 离开当前世界进入存档界面：解除暂停、标记来源、设置模式
+	_resume_time_if_paused()
 	get_tree().paused = false
 	SaveManager.in_game_context = true
 	SaveManager.current_mode = mode
@@ -65,6 +71,7 @@ func _leave_to_save_ui(mode: int) -> void:
 	get_tree().change_scene_to_file(SAVE_SELECT_SCENE)
 
 func _on_settings() -> void:
+	_resume_time_if_paused()
 	get_tree().paused = false
 	SaveManager.in_game_context = true
 	get_tree().change_scene_to_file(SETTINGS_SCENE)
@@ -76,6 +83,7 @@ func _on_quit_pressed() -> void:
 	quit_dialog.popup_centered()
 
 func _on_return_menu_confirmed() -> void:
+	_resume_time_if_paused()
 	get_tree().paused = false
 	SaveManager.in_game_context = false
 	SaveManager.selected_slot = -1
@@ -84,3 +92,8 @@ func _on_return_menu_confirmed() -> void:
 func _on_quit_confirmed() -> void:
 	get_tree().paused = false
 	get_tree().quit()
+
+## 手动时间“暂停”时离开世界：恢复时间流速，避免菜单场景里时间倍率停在 PAUSED。
+func _resume_time_if_paused() -> void:
+	if TimeManager.time_speed == TimeManager.TimeSpeed.PAUSED:
+		TimeManager.set_time_speed(TimeManager.TimeSpeed.NORMAL)

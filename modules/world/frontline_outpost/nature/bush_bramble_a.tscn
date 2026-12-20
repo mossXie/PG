@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/nature/bush_bramble_a.png" id="1_bush_bramble_a"]
+
+
+
+
+
+[node name="BushBrambleA" type="StaticBody2D"]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_bush_bramble_a")
+centered = false
+position = Vector2(-125, -190)
+visibility_layer = 2
+modulate = Color(0.86, 0.91, 0.84, 1)

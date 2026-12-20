@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/buildings/chapel_ruin.png" id="1_chapel_ruin"]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/fx/light_soft.png" id="2_light_soft"]
+
+
+
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(444, 152)
+
+
+
+[node name="ChapelRuin" type="StaticBody2D" groups=["fade_building"]]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_chapel_ruin")
+centered = false
+position = Vector2(-350, -714)
+visibility_layer = 2
+modulate = Color(0.94, 0.95, 0.92, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -76)
+shape = SubResource("Shape_1")
+
+[node name="Light0" type="PointLight2D" parent="."]
+position = Vector2(-23, -98)
+color = Color(1, 0.66, 0.36, 1)
+energy = 0.36
+texture = ExtResource("2_light_soft")
+texture_scale = 1.32
+shadow_enabled = false
+visibility_layer = 2

@@ -1,6 +1,11 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://modules/player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://modules/actor_body/actor_body.tscn" id="2_body"]
+[ext_resource type="Texture2D" path="res://modules/actor_body/assets/line_infantry2d_idle_pixel.png" id="3_idle"]
+[ext_resource type="Texture2D" path="res://modules/actor_body/assets/line_infantry2d_walk_pixel.png" id="4_walk"]
+[ext_resource type="Texture2D" path="res://modules/actor_body/assets/line_infantry2d_run_pixel.png" id="5_run"]
+[ext_resource type="Texture2D" path="res://modules/actor_body/assets/line_infantry2d_crouch_pixel.png" id="6_crouch"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(32, 32)
@@ -14,13 +19,19 @@ script = ExtResource("1_player")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_1")
 
-[node name="BodySprite" type="Polygon2D" parent="."]
-material = SubResource("UnshadedMat")
-color = Color(0.82, 0.78, 0.7, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+[node name="ActorBody" parent="." instance=ExtResource("2_body")]
+scale = Vector2(0.75, 0.75)
+sprite_texture_filter = 1
+idle_sheet = ExtResource("3_idle")
+walk_sheet = ExtResource("4_walk")
+run_sheet = ExtResource("5_run")
+crouch_sheet = ExtResource("6_crouch")
 
 [node name="FacingIndicator" type="Polygon2D" parent="."]
+visible = false
 material = SubResource("UnshadedMat")
+position = Vector2(0, -31)
+visibility_layer = 4
 color = Color(0.95, 0.85, 0.3, 1)
 polygon = PackedVector2Array(14, -6, 28, 0, 14, 6)
 
@@ -28,3 +39,4 @@ polygon = PackedVector2Array(14, -6, 28, 0, 14, 6)
 shadow_enabled = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -30)

@@ -21,17 +21,15 @@ const INITIAL_ELAPSED := 6.0 * 3600.0
 var elapsed_seconds: float = INITIAL_ELAPSED
 var sleep_state: int = SleepState.AWAKE
 var time_speed: int = TimeSpeed.NORMAL
-var fatigue: float = 0.0
 
-## 连续清醒的游戏秒数（睡眠时重置）
-var awake_seconds: float = 0.0
 ## 睡眠剩余游戏秒数
 var sleep_remaining: float = 0.0
 
 ## 内部状态信号（跨系统事件走 EventBus）
 signal time_changed
 signal time_speed_changed(speed: int)
-signal fatigue_changed(value: float)
+## 时间推进（供身体等系统结算）：game_seconds 为推进的游戏秒，sleeping 表示当前是否在睡眠
+signal time_advanced(game_seconds: float, sleeping: bool)
 
 func _process(delta: float) -> void:
 	var scaled: float
@@ -48,9 +46,6 @@ func _process(delta: float) -> void:
 	if sleep_state == SleepState.SLEEPING:
 		if sleep_remaining <= 0.0:
 			_finish_sleep()
-	elif fatigue >= GameConstants.FATIGUE_MAX:
-		# 疲劳满 100：立即就地昏睡
-		start_sleep()
 
 ## 设置手动时间流速；暂停切换 SceneTree.paused，其余恢复运行
 func set_time_speed(speed: int) -> void:
@@ -61,6 +56,8 @@ func set_time_speed(speed: int) -> void:
 	time_speed_changed.emit(time_speed)
 
 func get_current_scale() -> float:
+	if time_speed == TimeSpeed.PAUSED:
+		return 0.0
 	return SPEED_SCALES[time_speed]
 
 ## 推进游戏时间，处理跨天与清醒疲劳
@@ -69,18 +66,8 @@ func _advance(game_seconds: float) -> void:
 	elapsed_seconds += game_seconds
 	if get_day() != old_day:
 		EventBus.day_changed.emit(get_day())
-	if sleep_state == SleepState.AWAKE:
-		awake_seconds += game_seconds
-		_apply_fatigue(game_seconds)
+	time_advanced.emit(game_seconds, sleep_state == SleepState.SLEEPING)
 	time_changed.emit()
-
-## 清醒疲劳累积：基础速率，进入睡眠债后加速
-func _apply_fatigue(game_seconds: float) -> void:
-	var rate := GameConstants.FATIGUE_RATE_PER_HOUR
-	if awake_seconds >= GameConstants.SLEEP_DEBT_THRESHOLD_HOURS * 3600.0:
-		rate = GameConstants.FATIGUE_RATE_DEBT_PER_HOUR
-	fatigue = min(GameConstants.FATIGUE_MAX, fatigue + game_seconds / 3600.0 * rate)
-	fatigue_changed.emit(fatigue)
 
 # ---- 睡眠 ----
 
@@ -105,10 +92,6 @@ func _finish_sleep() -> void:
 		_advance(sleep_remaining)
 		sleep_remaining = 0.0
 	sleep_state = SleepState.AWAKE
-	# 完整睡眠清零疲劳并重置清醒时长
-	fatigue = 0.0
-	awake_seconds = 0.0
-	fatigue_changed.emit(fatigue)
 	EventBus.sleep_state_changed.emit(false)
 
 # ---- 时间读取 ----
@@ -129,31 +112,19 @@ func get_time_string() -> String:
 func is_sleeping() -> bool:
 	return sleep_state == SleepState.SLEEPING
 
-## 移动速度的疲劳修正（疲劳≥70 时 0.85），供移动系统接入
-func get_movement_modifier() -> float:
-	if fatigue >= 70.0:
-		return 0.85
-	return 1.0
-
 # ---- 序列化（供存档系统调用）----
 
 func to_dict() -> Dictionary:
 	return {
 		"elapsed_seconds": elapsed_seconds,
-		"fatigue": fatigue,
-		"awake_seconds": awake_seconds,
 	}
 
 func from_dict(data: Dictionary) -> void:
 	elapsed_seconds = float(data.get("elapsed_seconds", INITIAL_ELAPSED))
-	fatigue = float(data.get("fatigue", 0.0))
-	awake_seconds = float(data.get("awake_seconds", 0.0))
 	sleep_state = SleepState.AWAKE
 	sleep_remaining = 0.0
 
 func reset_to_initial() -> void:
 	elapsed_seconds = INITIAL_ELAPSED
-	fatigue = 0.0
-	awake_seconds = 0.0
 	sleep_state = SleepState.AWAKE
 	sleep_remaining = 0.0

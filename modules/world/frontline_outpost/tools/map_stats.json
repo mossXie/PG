@@ -1,0 +1,17 @@
+{
+  "buildings": 8,
+  "fortifications": 18,
+  "camp_props": 44,
+  "trees": 57,
+  "edge_trees": 95,
+  "rocks": 16,
+  "logs": 6,
+  "stumps": 8,
+  "bushes": 22,
+  "grasses": 34,
+  "decals": 37,
+  "mist_low": 13,
+  "mist_high": 6,
+  "map_lights": 16,
+  "sdf_occluder_rocks": 16
+}

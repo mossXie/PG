@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://modules/world/frontline_outpost/camp/barrel_a.png" id="1_barrel_a"]
+
+
+
+[sub_resource type="CircleShape2D" id="Shape_1"]
+radius = 32.1
+
+
+
+[node name="BarrelA" type="StaticBody2D"]
+visibility_layer = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("1_barrel_a")
+centered = false
+position = Vector2(-62, -158)
+visibility_layer = 2
+modulate = Color(0.93, 0.95, 0.92, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17.655)
+shape = SubResource("Shape_1")

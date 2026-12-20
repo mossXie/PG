@@ -19,8 +19,12 @@ config/icon="res://icon.svg"
 
 EventBus="*res://core/autoload/event_bus.gd"
 TimeManager="*res://core/autoload/time_manager.gd"
+BodyManager="*res://core/autoload/body_manager.gd"
+ItemDB="*res://core/autoload/item_db.gd"
+InventoryManager="*res://core/autoload/inventory_manager.gd"
 SaveManager="*res://core/autoload/save_manager.gd"
 SettingsManager="*res://core/autoload/settings_manager.gd"
+CursorManager="*res://core/autoload/cursor_manager.gd"
 
 [display]
 
@@ -30,6 +34,7 @@ window/stretch/aspect="expand"
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom_font="res://core/fonts/PixelFont.tres"
 
 [input]
 
